@@ -1,4 +1,4 @@
-![baniere.png](https://bitbucket.org/repo/akGMapn/images/2861906744-baniere.png)
+![baniere.png](http://www.normalesup.org/~benmiquel/misc/baniere.png)
 
 # Coral v1.0, Reference Manual
 
