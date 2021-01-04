@@ -13,7 +13,7 @@ The current version is v1.0.1 ([History](https://bitbucket.org/benmql/coral/wiki
 ### Tutorials
 + [Installation](./1_Installation)
 + [First Run](./2_First_run)
-+ [Restarting a run](./3_Restarting_a_run.md)
++ [Restarting a run](./3_Restarting_a_run)
 + [Data vizualisation](./4_Data_visualisation)
 
 ### Reference
