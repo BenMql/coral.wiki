@@ -12,7 +12,7 @@ Before we compile (and run) Coral, we need:
 + the FFTW3 library. Installation is well documented on FFTW3's website. It may be as simple as: un-tar the archive, run the configure script, `make` and `make install`. Only sequential routines are called, no need to compile with mpi support.  [Be sure to use fftw3, and not intel MKL's wrappers](./Word_of_caution_fftw)
 + the MKL library, obtained from Intel's website after a free registration. Installation is reasonnably straightforward using the script they provide
 + on clusters, all the above is accessible via modules. 
-+ the last requirement is the patched `2decomp&fft` library. This is the only dependency which needs manual installation on clusters. Fortunately, the installation is relatively straighforward [and detailled there,](./2Decomp_Installation)
++ the last requirement is the patched `2decomp&fft` library. This is the only dependency which needs manual installation on clusters. Fortunately, the installation is relatively straighforward [and detailled there,](./Decomp2d_installation)
 
 * * *
 ## First installation
