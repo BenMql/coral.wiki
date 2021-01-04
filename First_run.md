@@ -26,10 +26,10 @@ source ./prepare_directory.sh
 ```
 The script creates the directory for the run, together with suitable subdirectories for the output of the code. The executable and useful post-processing python routines as also copied locally. It also copies input files, which we discuss now. 
 
-+ [coral.equations](./Input_file_equations.md) defines the set of PDEs that are going to be time-stepped. Incidentally, it defines the name of variables, which we need for the output routines below.
-+ [coral.parameters.in](./Input_file_parameters.md) defines some general parameters: resolution, time-stepper, CFL, timer before shutting down, initial conditions, etc.
-+ [coral.timeseries](./Input_file_timeseries.md) contains a list of variables we want output as timeseries
-+ [coral.usrOutput](./Input_file_usrOutput.md) contains a list of profiles, slices, and volumes of variables we want exported to the disk as the simulation marches forward.
++ [coral.equations](./Input_file_equations) defines the set of PDEs that are going to be time-stepped. Incidentally, it defines the name of variables, which we need for the output routines below.
++ [coral.parameters.in](./Input_file_parameters) defines some general parameters: resolution, time-stepper, CFL, timer before shutting down, initial conditions, etc.
++ [coral.timeseries](./Input_file_timeseries) contains a list of variables we want output as timeseries
++ [coral.usrOutput](./Input_file_usrOutput) contains a list of profiles, slices, and volumes of variables we want exported to the disk as the simulation marches forward.
 
 Once all these files are properly set-up, we are ready to run.
 On a laptop/desktop machine, simply type the following command to run the codes on (e.g.) 6 cores.
