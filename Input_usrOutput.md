@@ -1,4 +1,4 @@
-[Back to home](./Home.md)
+[Back to home](./Home)
 * * *
 * * * 
 ```
@@ -8,7 +8,7 @@
 >>Profile:: tFull ;; Period= 50 <<
 >>EOF<<
 ```
-This file contains a list of slices, profiles, and volumes of variables, global quantities. Variables that can be exported that way must have been declared as `linear_full_variable` or `quadratic_variable` in [coral.equations](./coral_equations.md)
+This file contains a list of slices, profiles, and volumes of variables, global quantities. Variables that can be exported that way must have been declared as `linear_full_variable` or `quadratic_variable` in [coral.equations](./Input_file_equations)
 
 For both volumes, slices, and profiles, the period must be entered. As a rule of thumb, I export volumes relatively rarely (period is 10000 timesteps), slices a little more frequently (period 500 timesteps), and profiles even more frequently. 
 
@@ -20,4 +20,4 @@ As usual, observe the syntax: lines start with `>>tag ::`, end with `<<`. Colons
 
 * * *
 * * * 
-[Back to home](./Home.md)
+[Back to home](./Home)

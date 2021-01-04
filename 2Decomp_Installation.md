@@ -1,4 +1,4 @@
-[Back to home](./Home.md)
+[Back to home](./Home)
 * * *
 * * * 
 Clone or download the source of the modified 2decomp library: `https://github.com/BenMql/2decomp_emptyFourierFourier`
@@ -13,4 +13,4 @@ Check that `OPTIONS=-DDOUBLE_PREC`. Define `FFT=fftw3_f03` (instead of `generic`
 
 * * *
 * * * 
-[Back to home](./Home.md)
+[Back to home](./Home)

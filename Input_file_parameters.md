@@ -1,4 +1,4 @@
-[Back to home](./Home.md)
+[Back to home](./Home)
 * * *
 * * * 
 ```
@@ -33,4 +33,4 @@ Otherwise, if parameter 15 is .False., the simulation is initialised with small-
 Finally, parameter 17 is the value (in seconds) after which the code will terminate.
 * * *
 * * * 
-[Back to home](./Home.md)
+[Back to home](./Home)

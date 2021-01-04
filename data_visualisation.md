@@ -1,4 +1,4 @@
-[Back to home](./Home.md)                                             
+[Back to home](./Home)
 * * *
 * * * 
 
@@ -37,11 +37,11 @@ plt.show()
 # Volumes
 
 * * *
-*brief doc. Full ref will be uploaded later*
+*brief doc. Full ref will be uploaded soon*
 
 A python class for loading (and processing) volumes exists in `process_data.py`. I recommand getting familiar with this class in an interactive python session (I like ipython; Jupyter is also very popular). Once you're familiar with the functionalities, use them in your own python scripts.
 
-Start by load the class:
+Start by loading the class:
 ```
 from process_data import plane_layer_volume
 ```
@@ -86,4 +86,4 @@ where NXAA and NYAA are grid sizes (3/2 larger than the number of modes).
 
 * * *
 * * * 
-Back to home](https://bitbucket.org/benmql/coral/wiki/Home)
+Back to home](./Home)

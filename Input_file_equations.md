@@ -1,5 +1,5 @@
 
-[Back to home](./Home.md)
+[Back to home](./Home)
 * * *
 * * * 
 # Entering equations in Coral.
@@ -92,4 +92,4 @@ The text file will be read by C routines, and the information will be processed 
 
 * * *
 * * * 
-[Back to home](./Home.md)
+[Back to home](./Home)
