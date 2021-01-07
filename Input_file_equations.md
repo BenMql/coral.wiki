@@ -76,15 +76,48 @@ where `linearVar1` and `linearVar2` (which can point to the same variable, btw),
 
 The keep the condition number of matrices under control (and prevent any loss of accuracy as the number of Chebyshev polynomials increases), we use the quasi-inverse technique. (See, e.g. Zebib, J. Comput. Phys. (1984) or Greengard, SIAM J. Numer. Anal. (1991), or Julien and Watson, J. Comput. Phys. (2009)]. 
 
-\[ x+2 \]
+The spirit of this approach is merely to eliminate all derivatives with respect to z by consecutive integrations with respect to z. For instance, the heat equation:
+```
+du/dt = du/dxx + du/dyy + du/dzz
+```
+is second order in z. Upon double integration w.r.t. z (denoted with `I`), one obtains:
+```
+d/dt( II u ) = II du/dxx + II du/dyy + u
+```
+Observe that this method typically introduces primitive operators `I` in the time-derivative. Integration constant need not be explicited (they will automatically be taken into account with boundary conditions). Before we enter equation, the prerequisite is to rewrite our governing equations using this method. Upon completion of this task, we are ready to enter them. 
 
 * * *
 ## Entering equations
 * * *
-Soon ...
+Just as we distinguish mean and fluctuations for the variables, we distinguish equations for the mean and the fluctuations. We first define equations for fluctuations. Each set of linearly coupled equations for the fluctuating components is announced with 
+``` 
+>>add_set_of_coupled_kxky_equations <<
+```
+Below follow a list of the linearly coupled vars, with their boundary conditions:
+```
+>>linearly_coupled_var :: u <<
+>>add_BC_for_this_var :: 20 <<
+>>linearly_coupled_var :: v <<
+>>add_BC_for_this_var :: 20 <<
+```
+Boundary conditions are entered as integers: 
++ `0` : no boundary condition for this variable
++ `20` : Dirichlet on both sides
++ `21` : Neuman on both sides
++ `40` : Dirichlet *and* Neuman on both sides (think `phi` potential)
 
+After this list, enter equations of the coupled system one by one. For each equation, we start by defining its order:
+```
+>>new_equation :: 2 <<
+```
+Three kinds of contributions can enter the equations: linear terms in the time-derivative; linear terms in the right hand side (rhs); quadratic terms in the rhs. They are respectively prefixed with `>>add_d/dt_term `, `>>add_rhs_linear`, and `>>add_rhs_NL`. Each contribution is a sum of terms, each of which contains : 
++ a sign `+/-`, which *has to* be defined. (There is no convention that a missing sign is a plus sign. This is an easymistake and a frequent cause of errors. Another common source of error is that *this sign has to be surrounded by spaces*)
++ exactly one linear or quadratic variable name
++ the variable can be multiplied by one or more parameters
++ the variable can be differentiated (`dx`, `dy`) or integrated (`Iz`) 
++ single dots '.' in between these parameters/factors/variables to serve as mortar
 
-
+Repeat until all the equations in a given coupled system are defined; then repeat until all the coupled systems are defined. (Sometimes, all variables are linearly coupled and only one coupled system is needed. When possible, it's best from a performance standpoint to break the problem into numerous independant sets of linearly coupled equations.); then repeat with mean equations, the only difference being the declaration `>>add_set_of_coupled_zero_equations <<` (Observe that in the Rayleigh-Benard example, mean velocity and mean temperature are linearly decoupled and defined as such.)
 * * *
 ## Pitfalls
 * * * 
@@ -99,6 +132,3 @@ The text file will be read by C routines, and the information will be processed 
 + all terms following `add_d/dt_term`, `add_rhs_linear`, `add_rhs_NL` have signs, surrounded by spaces. Products are figured by a dot (without space)
 + `>>EOF<<` marks the end of the file
 
-* * *
-* * * 
-[Back to home](./Home)
