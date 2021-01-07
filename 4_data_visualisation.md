@@ -128,11 +128,13 @@ In [32]: plt.show()
 ### Display slices of a volume
 Display a slice of a given volume with `.plot_slice`. The keyword argument `varInt` refers to the volume position in the look-up table (starting at 0). A second keyword argument must be entered: `x=i` or `y=i` or `z=i`, depending on the kind of slice, where `i` is the index on the colocation grid. (Reminder: the Gauss Chebyshev grid is upside down: `0` is the top, the endpoint `-1` is the bottom.):
 ```
-In [33]: a.plot_slice(varInt=4, z=10)                                                                                 
-Out[33]: <Figure size 640x480 with 1 Axes>
+In [33]: fig=a.plot_slice(varInt=4, z=10)
+In [34]: fig
+Out[34]: <Figure size 640x480 with 1 Axes>
+In [35]: fig.show()       
+In [36]: fig=a.plot_slice(varInt=2, x=0)
+In [37]: fig.show()
 ```
-
-
 
 * * * 
 
@@ -140,12 +142,16 @@ Out[33]: <Figure size 640x480 with 1 Axes>
 
 * * *
 
-For the time being, helpful routines are missing. They will be uploaded soon. To write you own visualisation routines, you merely need to know that data is stored unformatted, in an order such that z is the fastest index, y is intermedite, and x is slowest. Thus, data can be read in numpy array with commands of the form (e.g. for a z-Slice):
-```
-a = np.fromfile('./Slices/varName_z00014_time00000200_full.dat', dtype=np.float_).reshape(NXAA, NYAA)
-```
-where NXAA and NYAA are grid sizes (3/2 larger than the number of modes).
+Above, we have learned how to slice a volume. Of course, it is possible to directly export a slice on the disk at runtime. These slices are stored in the folder `./Slices` of a given run. The filename format is: `varName_kindOfSlice_timeInteger_full.dat` where:
++ `varName` is either `linear_var??` or `quadra_var??` with `??` a (possibly zero-padded) integer that refers to the variable, as defined in `coral.equations`.  
++ `kindOfSlice` informs us on which index (x,y, or z) is kept constant. The value of this index follows, padded by zeros on 5 characters.
++ `timeInteger` refers to the timestep of the given output, padded on 8 characters.
+In sum, slices files may have names such as `linear_var01_z00032_time00000200_full.dat` or `quadra_var04_z00014_time00000300_full.dat`.
 
-* * *
-* * * 
-Back to home](./Home)
+For opening slices, remember the index ordering : Z is fastest than Y which is fastest than X. Also remember that, by contrast with volumes, slices are not dealiased. They are always plotted on the full grid, with the 3/2 factor along both directions. Hence, to load an XY-, a YZ-, or an XZ-slice into a numpy array, use:
+```
+XYSlice = np.fromfile('./Slices/varName_z00014_time00000200_full.dat', dtype=np.float_).reshape(3*NX//2, 3*NY//2)
+XZSlice = np.fromfile('./Slices/varName_y00010_time00001000_full.dat', dtype=np.float_).reshape(3*NX//2, 3*NZ//2)
+YZSlice = np.fromfile('./Slices/varName_x00001_time00001000_full.dat', dtype=np.float_).reshape(3*NY//2, 3*NZ//2)
+```
+
