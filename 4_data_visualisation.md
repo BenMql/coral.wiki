@@ -146,6 +146,7 @@ Above, we have learned how to slice a volume. Of course, it is possible to direc
 + `varName` is either `linear_var??` or `quadra_var??` with `??` a (possibly zero-padded) integer that refers to the variable, as defined in `coral.equations`.  
 + `kindOfSlice` informs us on which index (x,y, or z) is kept constant. The value of this index follows, padded by zeros on 5 characters.
 + `timeInteger` refers to the timestep of the given output, padded on 8 characters.
+
 In sum, slices files may have names such as `linear_var01_z00032_time00000200_full.dat` or `quadra_var04_z00014_time00000300_full.dat`.
 
 For opening slices, remember the index ordering : Z is fastest than Y which is fastest than X. Also remember that, by contrast with volumes, slices are not dealiased. They are always plotted on the full grid, with the 3/2 factor along both directions. Hence, to load an XY-, a YZ-, or an XZ-slice into a numpy array, use:
