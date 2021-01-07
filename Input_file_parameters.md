@@ -1,6 +1,8 @@
 [Back to home](./Home)
 * * *
 * * * 
+## Example
+Below is an example for the `coral.parameters.in` file. The format should not be modified. (Do not insert lines)
 ```
 0           ! ........... RESOLUTION ............ !
 64          ! 01 ! (INT) ... along X         ! 01 !
@@ -21,6 +23,9 @@
 0           ! ............ TIMER ................ !
 7200.d0     ! 17 ! (DBL) Time limit (in sec.)! 17 !
 ```
+
+## Explanation
+
 The number of modes is entered as parameters 01,02,03 (*before* dealiasing. In other words, resolutions in physical space are larger by a factor 3/2).
 
 The geometry of the layer is encoded by parameters 05,06,07,08.

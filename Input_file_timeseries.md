@@ -1,7 +1,8 @@
 
-[Back to home](./Home)
-* * *
-* * * 
+## Example
+Below is an example for the `coral.timeseries` file. Add or delete as many lines as necessary, so that to request all the volume- or horizontally-averaged diagnostics that you may need. Keep the syntax: lines start with `>>tag`, end with `<<`. Spaces surround `::` and `;;`. The keyword `Position=` is attached (no space). No empty line. The last line ``>>EOF<<` marks the end of the file.
+
+
 ```
 >>Volume_average :: uu <<
 >>Volume_average :: vv <<
@@ -11,11 +12,12 @@
 >>Horizontal_avg :: tFull ;; Position= 35 <<
 >>EOF<<
 ```
+
+## Explanations
+
 This file contains a list of global quantities, computed as volumic or horizontal averages and exported at each timestep in a timeseries stored in the `Timeseries` directory. Variables that can be exported that way must have been declared as `linear_full_variable` or `quadratic_variable` in [coral.equations](./Input_file_equations)
 
-In case of horizontal averages, the prefix `zSlice_average` in used. The user must then define the position (on the Gauss Lobatto grid) of the horizontal slice after the keyword `;; Position=` . Valid values range from 1 (top) to 3NZ/2 (bottom). (keep in mind that the gauss grid is inverted)
-
-As usual, observe the syntax: lines start with `>>tag ::`, end with `<<`. Colons and semi-colons are surrounded with spaces. `Position=` is a block (no space before the equal sign). `>>EOF<<` marks the end of the file.
+In case of horizontal averages, the prefix `Horizontal_avg` in used. The user must then define the position (on the Gauss Chebyshev grid) of the horizontal slice after the keyword `;; Position=` . Valid values range from 1 (top) to 3NZ/2 (bottom). (keep in mind that the Gauss grid is inverted)
 
 * * *
 * * * 
