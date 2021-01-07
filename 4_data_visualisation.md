@@ -74,12 +74,12 @@ In [2]: a = plane_layer_volume( list_var_str=['linear_var01', 'quadra_var02', 'l
 ```
 The class contains a look-up table, which displays a confirmation of which volumes are currently loaded :
 ```
-In [3]: a.lut                                                                                                         
+In [3]: a.lut  
 Out[3]: ['linear_var01', 'quadra_var02', 'linear_var04']
 ```
 The volumes that correspondant to variable `a.lut[i]` (with `i` an integer) is stored in `a.dat[i]` in the form of a rank-3 numpy array, e.g.:
 ```
-In [4]: a.dat[2].shape                                                                                                
+In [4]: a.dat[2].shape    
 Out[4]: (64, 64, 48)
 ```
 
@@ -95,25 +95,24 @@ In [8]: # the last volume has the same shame as the others
 In [9]: a.dat[-1].shape                                                                                              
 Out[9]: (64, 64, 48)
 In [10]: # we may differentiate the same (or another) volume again, say w.r.t. x this time                            
-In [11]: a.xdiff(3)                                                                                                   
-In [12]: a.lut                                                                                                        
-Out[12]: 
+In [11]: a.xdiff(3)              
+In [12]: a.lut                  
+Out[12]:
 ['linear_var01',
  'quadra_var02',
  'linear_var04',
  '[d/dz]quadra_var02',
  '[d/dx][d/dz]quadra_var02']
-
 ```
 
 ### Horizontal averaging, Vertical profiles
 Volumes can be horizontally averaged using `.horizontally_average(index)`. This appends a profile (i.e. a rank-1 array that depends on z only) to the list `a.profile`. This list is referenced by a separate look-up table: `a.lut_profiles`. Very similarly to volumes, the profile listed as `a.lut_profiles[i]` (with `i` an index) is stored as a rank-1 numpy array in `a.profiles[i]`:
 ```
-In [24]: a.horizontally_average(1)                                                                                    
-In [25]: a.horizontally_average(3)                                                                                    
-In [26]: a.lut_profiles                                                                                               
+In [24]: a.horizontally_average(1)
+In [25]: a.horizontally_average(3)
+In [26]: a.lut_profiles          
 Out[26]: ['<quadra_var02>_{x,y}', '<[d/dz]quadra_var02>_{x,y}']
-In [28]: a.profiles[0].shape                                                                                          
+In [28]: a.profiles[0].shape            
 Out[28]: (48,)
 ```
 ### Display profiles
