@@ -1,6 +1,3 @@
-[Back to home](./Home.md)
-* * *
-* * * 
 
 Let's do a follow up of `test_1`. 
 
@@ -20,6 +17,3 @@ Finally, let us `coral.parameters.in` so that to restart from a quicksave: param
 
 Now use the same `mpiexec` command as before and the simulation should restart successfully.
 
-* * *
-* * * 
-[Back to home](./Home.md)

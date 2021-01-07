@@ -1,6 +1,3 @@
-[Back to home](./Home.md)
-* * *
-* * * 
 # Installation, Compilation and Maintenance
 * * *
 ## Dependencies
@@ -44,6 +41,3 @@ This will create the executable `S{CORAL_ROOT}/build/coral_LP.exe`
 
 
 
-* * *
-* * * 
-[Back to home](./Home.md)

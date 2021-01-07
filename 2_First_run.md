@@ -1,6 +1,3 @@
-[Back to home](./Home)
-* * *
-* * * 
 
 Now that the code is compiled, and the executable has been created in `${CORAL_ROOT}`, we can run it. A recommended workflow is to create a different directory for your runs. We will call this your `${PROJECTS}` repository. (For instance, on my machine `PROJECTS=/data/plane_layer`.)
 
@@ -51,7 +48,3 @@ During the runs, you can monitor timeseries of the kinetic energy with the corre
 python read_timeseries.py
 ```
 For more details on data visualisation, see [here](./data_visualisation)
-
-* * *
-* * * 
-Back to home](./Home)

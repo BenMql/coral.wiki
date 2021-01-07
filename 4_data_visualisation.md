@@ -1,7 +1,3 @@
-[Back to home](./Home)
-* * *
-* * * 
-
 # Timeseries
 
 * * *
@@ -37,37 +33,104 @@ plt.show()
 # Volumes
 
 * * *
-*brief doc. Full ref will be uploaded soon*
 
-A python class for loading (and processing) volumes exists in `process_data.py`. I recommand getting familiar with this class in an interactive python session (I like ipython; Jupyter is also very popular). Once you're familiar with the functionalities, use them in your own python scripts.
+## Full vs dealiased data
 
-Start by loading the class:
-```
-from process_data import plane_layer_volume
-```
-Load some volumes into the class instance `a`:
-```
-a = plane_layer_volume( list_var_str=['linear_var01', 'quadra_var02', linear_var02'], time_int=200)
-```
-The class contains a look-up table of the volume it contains: `a.lut` returns a list of strings. 
+By default Coral exports volume on the full colocation grid. For clarity, we recall that if (Nx,Ny,Nz) modes are requested by the user in the `coral.parameters.in` file, alias-free quadratic terms are computed on a grid the size (3/2 Nx, 3/2 Ny, 3/2 Nz). Volumes are exported in the `./Volumes` subdirectory of a given run. Full-grid volumes can be recognized by their `_full.dat` suffix.
 
-The corresponding volumes are stored in rank-3 numpy arrays stored in `a.dat[i]` where `i` is an index.
+Considering that the grid-size is larger than the actual number of modes (due to the dealiasing procedure), keeping these "full" files is wasteful. We could interpolate these volumes on a looser grid the size (Nx, Ny, Nz) without loosing information, saving a factor 27/8 in disk space. From your `${PROJECTS}` directory, all the "full" volumes of the `my_run` folder will be interpolated on a smaller grid with the command:
+```
+python dealiase_volumes.py ./my_run/
+```
+After completion of the call, the folder `${PROJECTS}/my_run/Volumes` will contain both full files and dealiased (smaller) files, recognizable with their `_twoThirds.dat` prefix. Full files may be erased at this point.
 
-Volumes can be differentiated by calling `.xdiff`, `.ydiff` or `zdiff` methods, and providing their index. For differentiating w.r.t. z `quadra_var02`, located at index 1 according to the look-up table (recall that python is 0-based indexing...)enter:
+## By hand
+
+Any file in the folder `${PROJECTS}/my_run/Volumes` can be loaded into a numpy array using:
+```
+# for full files
+a = np.fromfile('./filename_full.dat', dtype=np.float_).reshape(3*NX//2,3*NY//2,3*NZ//2)
+# for dealiased files
+a = np.fromfile('./filename_twoThirds.dat', dtype=np.float_).reshape(NX,NY,NZ)
+```
+Notice that data is stored with Z being the fastest index (contiguous in memory), and X being the slowest. 
+
+Finally the colocation grid is equispaced in the X and Y direction, as it should be for Fourier modes. The Gauss-Chebyshev grid is used along Z. 
+
+Although it is convenient to be able to read the data yourself, for convenience, you may prefer to use the python class provided in `process_data.py`. This class, described below, takes care of all the technicalities (determining the resolution, defining grids, etc.) for you, so that your focus can be on exploring the data, as opposed to python book-keeping.
+
+* * * 
+## Using the existing Python routines
+### Loading some data
+A python class for loading (and processing) volumes exists in `process_data.py`. Let us get familiar with this class working on an example in an interactive python session (I like ipython; Jupyter is also very popular). Once you're familiar with the functionalities, use them in your own python scripts.
+
+In the following, `In[]` and `Out[]` are the iPython interface, and of course should be ignored. Start by loading the class:
+```
+In [1]: from process_data import plane_layer_volume
+```
+Load some volumes into the class instance--let us name it `a`. Suppose we are interested in three variables--the first linear variable, the second quadratic variable, the fourth linear variable, as defined in `coral.equations`--at timestep 200:
+```
+In [2]: a = plane_layer_volume( list_var_str=['linear_var01', 'quadra_var02', 'linear_var04'], time_int=200)
+```
+The class contains a look-up table, which displays a confirmation of which volumes are currently loaded :
+```
+In [3]: a.lut                                                                                                         
+Out[3]: ['linear_var01', 'quadra_var02', 'linear_var04']
+```
+The volumes that correspondant to variable `a.lut[i]` (with `i` an integer) is stored in `a.dat[i]` in the form of a rank-3 numpy array, e.g.:
+```
+In [4]: a.dat[2].shape                                                                                                
+Out[4]: (64, 64, 48)
+```
+
+### Differentiating Volumes
+Volumes can be differentiated by calling `.xdiff`, `.ydiff` or `.zdiff` methods, and providing their index. For differentiating w.r.t. z `quadra_var02`, located at index 1 according to the look-up table (recall that python is 0-based indexing...)enter:
 ``` 
-a.zdiff(1)
-```
-You can now check in `a.lut` that a new volume has been created. This volume can be manipulated exactly like the others. In particular, we can differentiate it (again), say w.r.t. x:
-```
-a.xdiff(3)
-```
-which creates a new volume indexed in `a.lut`, etc.
+In [5]: a.zdiff(1)
+# possibly displays an efficiency warning. should be ignored
+In [6]: # let us check that a new volume has been created and added to the list:
+In [7]: a.lut                                                                                                        
+Out[7]: ['linear_var01', 'quadra_var02', 'linear_var04', '[d/dz]quadra_var02']
+In [8]: # the last volume has the same shame as the others
+In [9]: a.dat[-1].shape                                                                                              
+Out[9]: (64, 64, 48)
+In [10]: # we may differentiate the same (or another) volume again, say w.r.t. x this time                            
+In [11]: a.xdiff(3)                                                                                                   
+In [12]: a.lut                                                                                                        
+Out[12]: 
+['linear_var01',
+ 'quadra_var02',
+ 'linear_var04',
+ '[d/dz]quadra_var02',
+ '[d/dx][d/dz]quadra_var02']
 
-Volumes can be horizontally averaged using `.horizontally_average(index)`. This appends a profile (i.e. a rank-1 array that depends on z only) to the list `a.profile`. This list is referenced by a separate look-up table: `a.lut_profiles`.
-
-Display a slice of a given volume with `.plot_slice`. This method takes as argument the index iVol of the volume and the index iz on the Gauss Lobatto grid where the slice should be taken:
 ```
-a.plot_slice(varInt= iVol, z= iz)
+
+### Horizontal averaging, Vertical profiles
+Volumes can be horizontally averaged using `.horizontally_average(index)`. This appends a profile (i.e. a rank-1 array that depends on z only) to the list `a.profile`. This list is referenced by a separate look-up table: `a.lut_profiles`. Very similarly to volumes, the profile listed as `a.lut_profiles[i]` (with `i` an index) is stored as a rank-1 numpy array in `a.profiles[i]`:
+```
+In [24]: a.horizontally_average(1)                                                                                    
+In [25]: a.horizontally_average(3)                                                                                    
+In [26]: a.lut_profiles                                                                                               
+Out[26]: ['<quadra_var02>_{x,y}', '<[d/dz]quadra_var02>_{x,y}']
+In [28]: a.profiles[0].shape                                                                                          
+Out[28]: (48,)
+```
+### Display profiles
+
+Profiles have values on the Gauss-Chebyshev grid, with is the `a.zgrid` attribute. For plotting a profile, we merely need to do:
+```
+In [30]: import matplotlib.pyplot as plt                                                                              
+In [31]: plt.plot(a.profiles[0], a.zgrid) #this results in a "vertical" plot
+Out[31]: [<matplotlib.lines.Line2D at 0x7f8f3e5eb0b8>]
+In [32]: plt.show()   
+```
+
+### Display slices of a volume
+Display a slice of a given volume with `.plot_slice`. The keyword argument `varInt` refers to the volume position in the look-up table (starting at 0). A second keyword argument must be entered: `x=i` or `y=i` or `z=i`, depending on the kind of slice, where `i` is the index on the colocation grid. (Reminder: the Gauss Chebyshev grid is upside down: `0` is the top, the endpoint `-1` is the bottom.):
+```
+In [33]: a.plot_slice(varInt=4, z=10)                                                                                 
+Out[33]: <Figure size 640x480 with 1 Axes>
 ```
 
 
