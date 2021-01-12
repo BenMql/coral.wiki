@@ -1,71 +1,92 @@
-
-[Back to home](./Home)
-* * *
 * * * 
 # Entering equations in Coral.
 * * * 
 ## Overview
 * * * 
 
-Equations can be input in the form of a text file, an example of which is `{CORAL_ROOT}/etc/coral_equations_examples/coral.equations.RBC_primitiveVars_Vanilla` which implements rotating Rayleigh-Benard convection, in the primitive variables formulations. We will now go through this file to understand it (and possibly modify it). Prior to reading what follows, however, the reader is advised to have a quick glance at the content of the file, to get a general picture.
+Equations can be input in the form of a text file, some example of which are found in `{CORAL_ROOT}/etc/coral_equations_examples/` (among them, `coral.equations.RBC_primitiveVars_Vanilla` implements rotating Rayleigh-Benard convection, in the primitive variables formulations). Here we offer a reference for the structure of these files. The reader is advised to consult tutorials available in the form of jupyter notebooks [in the coral/doc repository](https://www.github.com/coral/tree/master/doc). 
 
-## Generalities
+## Syntax
 
 Information should be entered in a given order, and it is recommended to use comment lines `>>====================<<`, which are ignored by the executable, to keep the file structured, clean, and legible by humans.
 
 All lines start with `>>kindOfInformation` and end with `<<`, where `kindOfInformation` is a tag that designates what information is provided in the current line, e.g. `Param`, or `new_equation`, or `add_rhs_linear`. We indicate thereafter how to enter equations in the correct order.
 
+Information should be entered in the `coral.equations` file in the same order as it is presented here.
+
 * * * 
 ## Parameters
 * * * 
-At the top, we define numerical parameters, in the format:
+First, we define numerical parameters, in the format:
 ```
 >>Param :: paramName := paramValue <<
 ```
-where paramName is a string use to refer to the parameter (`Prandtl`, `iEkman`, `RayleighPr`, etc.), and paramValue is a real, double precision number in fortran syntax (2.5d0, 1.d7, 2.d-6).
+where paramName is a string use to refer to the parameter (`Prandtl`, `iEkman`, `RayleighPr`, etc.), and paramValue is a real, double precision number in fortran syntax (2.5d0, 1.d7, 2.d-6). Remember that numerical prefactors that enter the equations and cannot be absorbed in other numerical parameters have to be defined as well, such that:
+```
+>>Param :: two := 2.0d0 <<
+>>Param :: mThree := -3.0d0 <<
+```
 
 * * *
 ## Linearly coupled variables
 * * * 
 
-Here we introduce a subtlety of coral: we distinguish between fluctuations and mean. Fluctuations depend on x,y, and z, and have a zero x,y-mean. Mean fields depend only on z. The reason behind that is the Navier-Stokes equation. Written in primitive variables, the mean flows obey equations that are significantly different than the finite k modes. (Pressure and the vertical velocity are absent for the mean flows.) Written using velocity potential, the difference is even more noticeable: fluctuations can be written as a curl and a double curl, whereas mean flows are ... well just mean flows. For this reason, it was decided that mean and fluctuations would be *permanently* distinguished.
+A subtlety of Coral is the distinction between fluctuations and mean. Fluctuations depend on x,y, and z, and have a zero x,y-mean. Mean fields depend only on z. The reason behind that is that often, mean fields obey equations that significantly differ from the equations governing fluctuations. For instance, in the velocity/pressure formulation of the Navier-Stokes equation, the mean (horizontally averaged) flows obey equations that do not imply pressure. In the velocity potentials formulation, the difference is even more noticeable: fluctuations can be written as a curl and a double curl of potentials governed by a second and a fourth order equation, whereas mean flows obey the standard second order equations. For this reason, it was decided that mean and fluctuations would be *permanently* distinguished, even in cases when this is superfluous.
 
-To create linearly coupled variables, corresponding either to a mean field or to finite wave numbers, enter their name (you get to choose!) after the tag `linear_variable_{kxky,mean}`:
+Names of linearly coupled variables are declared after the `>>linear_variable_kxky` tag for fluctuations, and after the `>>linear_variables_mean` for mean fields. For instance:
 ``` 
 >>linear_variable_kxky :: u <<
 >>linear_variable_kxky :: p <<
 >>linear_variable_mean :: uMean <<
 ```
 
+To understand to distinction with what follows, it may be helpful to consider `linear_variable_kxky/mean` as collections of coefficients in spectral space.
+
 * * *
-## Assembling the fluctuations and the means
+## Creating fields by assembling fluctuations and means
 * * * 
 
-Having separated the mean and fluctuating components of each variables, we now need to stitch them in order to form the "full" linear variables. For each full linear variable, we first choose and declare its name, for instance:
+To compute quadratic terms, we need fields. For instance, before we compute the product `uv`, we need to compute separately each variable in physical space. Since, for linear algebra reasons, we treat separately spectral coefficients of the means and of fluctuations, we must know define a recipe for merging these coefficients.
+
+Let us call `uFull` the field (think physical space) that contains both the mean and the fluctuations. We can declare this field and enter its definition with:
 ```
 >>linear_variable_full :: uFull <<
-```
-Then we build the variables by adding as many mean and/or fluctuating components as necessary. These components must have been defined above. In velocity/pressure formulation, the x velocity would be:
-```
 >>linear_variable_full_build :: + uMean <<
 >>linear_variable_full_build :: + u <<
 ```
-Had we elected to use velocity potentials instead, we would define `uFull` as:
+
+The vertical velocity has zero mean (for incompressible flows), so that its definition looks almost absurd. Still, from a computational point of view, it is necessary to distinguish `wFull`, which refers to the computation of a field in physical space, and `w`, which contains the spectral coefficients of `w` with a non-zero wavenumber:
 ```
+>>linear_variable_full :: wFull <<
+>>linear_variable_full_build :: + w <<
+```
+
+
+At this stage, this seem like an unnecessarily convoluted process. To understand its benefits, consider the curl and double curl potential formulation. In this formulation, `uFull` and `vFull` are defined by contributions from a mean flow and both the toroidal and the poloidal potentials:
+```
+>>linear_variable_full :: uFull <<
 >>linear_variable_full_build :: + uMean <<
 >>linear_variable_full_build :: - dy.psi <<
 >>linear_variable_full_build :: + dx.dz.phi <<
+>>linear_variable_full :: vFull <<
+>>linear_variable_full_build :: + vMean <<
+>>linear_variable_full_build :: + dx.psi <<
+>>linear_variable_full_build :: + dy.dz.phi <<
+>>linear_variable_full :: wFull <<
+>>linear_variable_full_build :: - dx.dx.phi <<
+>>linear_variable_full_build :: - dy.dy.phi <<
 ```
+In sum, distinguishing fields in physical space (as building blocks for the nonlinearity) and spectral coefficients allows for flexibility, e.g. it permits the definition of solenoidal vector fields (incompressible flows, magnetic fields, etc.) using potentials. 
 
 * * *
 ## Defining quadratic variables
 * * * 
 
-The "full" linear variables defined above can be combined into quadratic variables. We actually need to define as many quadratic variables as there are in our set of equations. The format is 
+The "full" linear variables defined above can be combined into quadratic variables, following the format:
 ```
 >>quadratic_variable :: qVarName := linearVar1.linearVar2 <<
 ```
-where `linearVar1` and `linearVar2` (which can point to the same variable, btw), must have been defined as `linear_variable_full` above. For example:
+where `linearVar1` and `linearVar2` (which can point to the same variable, btw) have been declared as `linear_variable_full`. For example:
 ```
 >>quadratic_variable :: uu := uFull.uFull <<
 >>quadratic_variable :: vw := vFull.wFull <<
@@ -76,24 +97,18 @@ where `linearVar1` and `linearVar2` (which can point to the same variable, btw),
 
 The keep the condition number of matrices under control (and prevent any loss of accuracy as the number of Chebyshev polynomials increases), we use the quasi-inverse technique. (See, e.g. Zebib, J. Comput. Phys. (1984) or Greengard, SIAM J. Numer. Anal. (1991), or Julien and Watson, J. Comput. Phys. (2009)]. 
 
-The spirit of this approach is merely to eliminate all derivatives with respect to z by consecutive integrations with respect to z. For instance, the heat equation:
-```
-du/dt = du/dxx + du/dyy + du/dzz
-```
-is second order in z. Upon double integration w.r.t. z (denoted with `I`), one obtains:
-```
-d/dt( II u ) = II du/dxx + II du/dyy + u
-```
-Observe that this method typically introduces primitive operators `I` in the time-derivative. Integration constant need not be explicited (they will automatically be taken into account with boundary conditions). Before we enter equation, the prerequisite is to rewrite our governing equations using this method. Upon completion of this task, we are ready to enter them. 
+The spirit of this approach is merely to eliminate all derivatives with respect to z by consecutive integrations with respect to z. More details (and TeX formulas!) are available [in the coral/doc/coral_input_0_quasiInverse.ipynb notebook](https://www.github.com/coral/tree/master/doc/coral_input_0_quasiInverse.ipynb). The technique is applied to many different equations [in the coral/doc repository](https://www.github.com/coral/tree/master/doc)
+
+Rewriting the equations with the quasi-inverse method is preliminary to entering them in coral.
 
 * * *
 ## Entering equations
 * * *
-Just as we distinguish mean and fluctuations for the variables, we distinguish equations for the mean and the fluctuations. We first define equations for fluctuations. Each set of linearly coupled equations for the fluctuating components is announced with 
+Just as with linear variables, we must distinguish between equations for the mean and the fluctuations. Equations governing fluctuations are declared first. Sets of linearly coupled equations are each announced using 
 ``` 
 >>add_set_of_coupled_kxky_equations <<
 ```
-Below follow a list of the linearly coupled vars, with their boundary conditions:
+followed by a list of the linearly coupled vars, with their boundary conditions:
 ```
 >>linearly_coupled_var :: u <<
 >>add_BC_for_this_var :: 20 <<
@@ -104,20 +119,22 @@ Boundary conditions are entered as integers:
 + `0` : no boundary condition for this variable
 + `20` : Dirichlet on both sides
 + `21` : Neuman on both sides
-+ `40` : Dirichlet *and* Neuman on both sides (think `phi` potential)
++ `40` : Dirichlet *and* Neuman on both sides (think `phi` potential for no-slip)
++ `41` : Dirichlet *and* vanishing second-order derivative on both sides (think `phi` potential for stress-free)
 
-After this list, enter equations of the coupled system one by one. For each equation, we start by defining its order:
+Next, the equations that belong to the coupled set are entered one after the other. Each equation is preceded by declaring its order in z (here, 2):
 ```
 >>new_equation :: 2 <<
 ```
 Three kinds of contributions can enter the equations: linear terms in the time-derivative; linear terms in the right hand side (rhs); quadratic terms in the rhs. They are respectively prefixed with `>>add_d/dt_term `, `>>add_rhs_linear`, and `>>add_rhs_NL`. Each contribution is a sum of terms, each of which contains : 
-+ a sign `+/-`, which *has to* be defined. (There is no convention that a missing sign is a plus sign. This is an easymistake and a frequent cause of errors. Another common source of error is that *this sign has to be surrounded by spaces*)
++ a sign `+/-`, which *has to* be defined. (There is *no* convention that a missing sign is a plus sign. A missing sign will cause a crash. This is a frequent mistake. Another common source of error is that *this sign has to be surrounded by spaces*)
 + exactly one linear or quadratic variable name
 + the variable can be multiplied by one or more parameters
-+ the variable can be differentiated (`dx`, `dy`) or integrated (`Iz`) 
++ the variable can be differentiated (`dx`, `dy`) or integrated (`Iz`, with an upper-case `I`)
 + single dots '.' in between these parameters/factors/variables to serve as mortar
 
 Repeat until all the equations in a given coupled system are defined; then repeat until all the coupled systems are defined. (Sometimes, all variables are linearly coupled and only one coupled system is needed. When possible, it's best from a performance standpoint to break the problem into numerous independant sets of linearly coupled equations.); then repeat with mean equations, the only difference being the declaration `>>add_set_of_coupled_zero_equations <<` (Observe that in the Rayleigh-Benard example, mean velocity and mean temperature are linearly decoupled and defined as such.)
+
 * * *
 ## Pitfalls
 * * * 
