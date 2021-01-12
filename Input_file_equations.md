@@ -27,6 +27,13 @@ where paramName is a string use to refer to the parameter (`Prandtl`, `iEkman`, 
 >>Param :: mThree := -3.0d0 <<
 ```
 
+Most users are interested in systems forced by linear instability (e.g. Rayleigh-Benard convection) of by sources that do not depend on geometrical parameters (e.g. the homogeneous forcing in Poiseuille flows). These users can skip what follows and jump to the next section `Linearly coupled variables`. 
+
+Some, however, may be interested in sources that do depend on a geometrical parameter (e.g. the exponential skin depth when modelling radiative heating, see Lepot et al. PNAS 2017, Bouillaut et al. JFM 2019 or Miquel et al. JFM 2020). In these cases, the value of the source parameters must be entered after the tag `>>sourceParam` followed by the hard-coded parameter name (see `coral/src/layer_pencils/LP_user_sources_definitions.f90). For instance:
+```
+>>sourceParam :: HovEll := 41.6d0 <<
+```
+
 * * *
 ## Linearly coupled variables
 * * * 
@@ -117,10 +124,17 @@ followed by a list of the linearly coupled vars, with their boundary conditions:
 ```
 Boundary conditions are entered as integers: 
 + `0` : no boundary condition for this variable
++ `10` : Dirichlet (vanishing) at z=+1
++ `11` : Dirichlet (vanishing) at z=-1
 + `20` : Dirichlet on both sides
-+ `21` : Neuman on both sides
-+ `40` : Dirichlet *and* Neuman on both sides (think `phi` potential for no-slip)
-+ `41` : Dirichlet *and* vanishing second-order derivative on both sides (think `phi` potential for stress-free)
++ `21` : Neuman (vanishing z-derivative) on both sides
++ `22` : Top (z=+1) Dirichlet, Bottom (z=-1) Neuman
++ `23` : Top (z=+1) Neuman, Bottom (z=-1) Dirichlet
++ `40` : bound. cond. for `phi` potential: no-slip top and bottom (Dirichlet *and* Neuman on both sides)
++ `41` : bound. cond. for `phi` potential: stress-free top and bottom (Dirichlet *and* vanishing second-order derivative on both sides)
++ `42` : bound. cond. for `phi` potential: no-slip top and stress-free bottom
++ `43` : bound. cond. for `phi` potential: stress-free top and no-slip bottom
++ Chebyshev recombination matrices for implementing arbitrary homogeneous boundary conditions can be added to `coral/src/cheby_tools/chebyshev_galerkin_2.f90`
 
 Next, the equations that belong to the coupled set are entered one after the other. Each equation is preceded by declaring its order in z (here, 2):
 ```
@@ -132,6 +146,12 @@ Three kinds of contributions can enter the equations: linear terms in the time-d
 + the variable can be multiplied by one or more parameters
 + the variable can be differentiated (`dx`, `dy`) or integrated (`Iz`, with an upper-case `I`)
 + single dots '.' in between these parameters/factors/variables to serve as mortar
+
+In addition, the user may include volume forces with the prefix: `>>add_rhs_source`, followed by the reference to a body force / volumic source term defined in `coral/src/layer_pencils/LP_user_sources_definition.f90`. This source term can be manipulated (integrated, multiplied by prefactors...) as others. For instance:
+```
+>>add_rhs_source :: + Iz.Iz.source01 <<
+```
+The user can modify `coral/src/layer_pencils/LP_user_sources_definition.f90` to include more sources forms. 
 
 Repeat until all the equations in a given coupled system are defined; then repeat until all the coupled systems are defined. (Sometimes, all variables are linearly coupled and only one coupled system is needed. When possible, it's best from a performance standpoint to break the problem into numerous independant sets of linearly coupled equations.); then repeat with mean equations, the only difference being the declaration `>>add_set_of_coupled_zero_equations <<` (Observe that in the Rayleigh-Benard example, mean velocity and mean temperature are linearly decoupled and defined as such.)
 
