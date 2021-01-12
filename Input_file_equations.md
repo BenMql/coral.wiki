@@ -4,7 +4,7 @@
 ## Overview
 * * * 
 
-Equations can be input in the form of a text file, some example of which are found in `{CORAL_ROOT}/etc/coral_equations_examples/` (among them, `coral.equations.RBC_primitiveVars_Vanilla` implements rotating Rayleigh-Benard convection, in the primitive variables formulations). Here we offer a reference for the structure of these files. The reader is advised to consult tutorials available in the form of jupyter notebooks [in the coral/doc repository](https://www.github.com/coral/tree/master/doc). 
+Equations can be input in the form of a text file, some example of which are found in `{CORAL_ROOT}/etc/coral_equations_examples/` (among them, `coral.equations.RBC_primitiveVars_Vanilla` implements rotating Rayleigh-Benard convection, in the primitive variables formulations). Here we offer a reference for the structure of these files. The reader is advised to consult tutorials available in the form of jupyter notebooks [in the coral/doc repository](https://www.github.com/BenMql/coral/tree/master/doc). 
 
 ## Syntax
 
@@ -40,13 +40,13 @@ Names of linearly coupled variables are declared after the `>>linear_variable_kx
 >>linear_variable_mean :: uMean <<
 ```
 
-To understand to distinction with what follows, it may be helpful to consider `linear_variable_kxky/mean` as collections of coefficients in spectral space.
+To understand the distinction with what follows, it may be helpful to consider `linear_variable_kxky/mean` as collections of coefficients in spectral space.
 
 * * *
 ## Creating fields by assembling fluctuations and means
 * * * 
 
-To compute quadratic terms, we need fields. For instance, before we compute the product `uv`, we need to compute separately each variable in physical space. Since, for linear algebra reasons, we treat separately spectral coefficients of the means and of fluctuations, we must know define a recipe for merging these coefficients.
+To compute quadratic terms, we need fields. For instance, before we compute the product `uv`, we need to compute separately each variable in physical space. Since, for linear algebra reasons, we treat separately spectral coefficients of the means and of fluctuations, we must now define a recipe for merging these coefficients.
 
 Let us call `uFull` the field (think physical space) that contains both the mean and the fluctuations. We can declare this field and enter its definition with:
 ```
@@ -62,7 +62,7 @@ The vertical velocity has zero mean (for incompressible flows), so that its defi
 ```
 
 
-At this stage, this seem like an unnecessarily convoluted process. To understand its benefits, consider the curl and double curl potential formulation. In this formulation, `uFull` and `vFull` are defined by contributions from a mean flow and both the toroidal and the poloidal potentials:
+At this stage, this seems like an unnecessarily convoluted process. To understand its benefits, consider the curl and double curl potential formulation. In this formulation, `uFull` and `vFull` are defined by contributions from a mean flow and both the toroidal and the poloidal potentials:
 ```
 >>linear_variable_full :: uFull <<
 >>linear_variable_full_build :: + uMean <<
@@ -76,7 +76,7 @@ At this stage, this seem like an unnecessarily convoluted process. To understand
 >>linear_variable_full_build :: - dx.dx.phi <<
 >>linear_variable_full_build :: - dy.dy.phi <<
 ```
-In sum, distinguishing fields in physical space (as building blocks for the nonlinearity) and spectral coefficients allows for flexibility, e.g. it permits the definition of solenoidal vector fields (incompressible flows, magnetic fields, etc.) using potentials. 
+In sum, distinguishing fields in physical space (as building blocks for the nonlinearity) and spectral coefficients allows for flexibility, e.g. it offers the possibility to define solenoidal vector fields (incompressible flows, magnetic fields, etc.) using potentials. 
 
 * * *
 ## Defining quadratic variables
@@ -97,7 +97,7 @@ where `linearVar1` and `linearVar2` (which can point to the same variable, btw) 
 
 The keep the condition number of matrices under control (and prevent any loss of accuracy as the number of Chebyshev polynomials increases), we use the quasi-inverse technique. (See, e.g. Zebib, J. Comput. Phys. (1984) or Greengard, SIAM J. Numer. Anal. (1991), or Julien and Watson, J. Comput. Phys. (2009)]. 
 
-The spirit of this approach is merely to eliminate all derivatives with respect to z by consecutive integrations with respect to z. More details (and TeX formulas!) are available [in the coral/doc/coral_input_0_quasiInverse.ipynb notebook](https://www.github.com/coral/tree/master/doc/coral_input_0_quasiInverse.ipynb). The technique is applied to many different equations [in the coral/doc repository](https://www.github.com/coral/tree/master/doc)
+The spirit of this approach is merely to eliminate all derivatives with respect to z by consecutive integrations with respect to z. More details (and TeX formulas!) are available [in the coral/doc/coral_input_0_quasiInverse.ipynb notebook](https://www.github.com/BenMql/coral/tree/master/doc/coral_input_0_quasiInverse.ipynb). The technique is applied to many different equations [in the coral/doc repository](https://www.github.com/BenMql/coral/tree/master/doc)
 
 Rewriting the equations with the quasi-inverse method is preliminary to entering them in coral.
 
