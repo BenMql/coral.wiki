@@ -149,7 +149,24 @@ Above, we have learned how to slice a volume. Of course, it is possible to direc
 
 In sum, slices files may have names such as `linear_var01_z00032_time00000200_full.dat` or `quadra_var04_z00014_time00000300_full.dat`.
 
-For opening slices, remember the index ordering : Z is fastest than Y which is fastest than X. Also remember that, by contrast with volumes, slices are not dealiased. They are always plotted on the full grid, with the 3/2 factor along both directions. Hence, to load an XY-, a YZ-, or an XZ-slice into a numpy array, use:
+### Colorplot with `colorplot_slice.py`
+
+Among the python scripts that are automatically copied by the `prepare_directory.sh` script during the creation of a new folder for a run, you will find `colorplot_slice.py`. This script is useful for plotting any data that is in the `./Slices` folder. From a terminal, call the python script, and follow the guidance offered by the prompt:
+```
+[ben@occigen]> python3 colorplot_slice.py 
+Linear (l) or Quadratic (q) variable? [l/q] >> l
+Var. number? [integer]                      >> 4
+Slice position? [eg x00001, y00512, z00064] >> y00001
+Time? [integer]                             >> 7000
+```
+Alternatively, you can provide a [matplotlib colormap](https://matplotlib.org/3.1.0/tutorials/colors/colormaps.html) name as command line argument, e.g.:
+```
+[ben@occigen]> python3 colorplot_slice.py RdYlBu
+``` 
+
+### Advanced usage
+
+For opening slices by hand, remember the index ordering : Z is fastest than Y which is fastest than X. Also remember that, by contrast with volumes, slices are not dealiased. They are always plotted on the full grid, with the 3/2 factor along both directions. Hence, to load an XY-, a YZ-, or an XZ-slice into a numpy array, use:
 ```
 XYSlice = np.fromfile('./Slices/varName_z00014_time00000200_full.dat', dtype=np.float_).reshape(3*NX//2, 3*NY//2)
 XZSlice = np.fromfile('./Slices/varName_y00010_time00001000_full.dat', dtype=np.float_).reshape(3*NX//2, 3*NZ//2)
