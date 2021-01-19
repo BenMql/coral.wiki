@@ -20,4 +20,7 @@ The current version is v1.0.1 ([History](https://bitbucket.org/benmql/coral/wiki
 + [Input files](./5_Input_files)
 + [Common issues](./6_Common_issues)
 
+### Benchmarks
++ [Rayleigh-Benard](./benchmark01_rayleigh_benard)
+
 ![coral.jpg](http://www.normalesup.org/~benmiquel/misc/coral.jpg)
