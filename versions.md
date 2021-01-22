@@ -1,5 +1,3 @@
-[Back to home](./Home.md)
-* * *
 * * * 
 
 # Coral v1
@@ -32,5 +30,3 @@ Upright and tilted rotating convection. Heating at the boundaries only. Rescaled
 
 
 * * *
-* * * 
-[Back to home](./Home.md)
