@@ -19,13 +19,13 @@ First implementation. Plane Layer geometry. `2decomp&fft` library for domain dec
 
 Previous versions of Coral featured hard-coded governing equations for (rotating) turbulent convection. These versions are highly specialized, and not particularly user friendly. The parallelization follows a "slab" strategy (i.e. one direction is distributed, as opposed to two direction for "modern" versions, starting at v1.0). The practical implication is that legacy coral versions reach their limits for resolutions of the order of 512 cubed. They are very well suited to isotropic ("cube") simulations with resolutions up to 384 cubed; they also perform well on "flat" domains, i.e. 2048x2048x128, with a shallow coupled direction. If for any reason you have interest in one of these models, they are available on my bitbucket repository upon request.
 
-## Coral v0.4.0
+### Coral v0.4.0
 Same physics as 0.3.3. A classic toroidal-poloidal potentials and mean flow decomposition is adopted for velocity. A data structure for handling groups of linearly decoupled equations is introduced.
 
-## Coral v0.3.3
+### Coral v0.3.3
 This is the legacy branch: the last version which uses the (q,chi,psi,phi) decomposition for representing the solenoidal velocity field. 
 
-## Coral v0.2.3
+### Coral v0.2.3
 Upright and tilted rotating convection. Heating at the boundaries only. Rescaled equations are implemented. Possibility to start from a solution to the asymptotic equations. 
 
 
