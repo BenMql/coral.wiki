@@ -5,7 +5,8 @@
 By contrast with Coral "legacy", "modern" versions of Coral (starting at v1.0.0), have a focus on scalability (to allow high resolutions) and user-friendliness (to freely modify the governing equations and explore different models). As far as resolution is concerned, tests have been performed up to 2304 cubed, and were only limited by our ability to access enough computing power--the parallelization strategy relies on libraries that has the capacity to handle 8192 cubed. Governing equations, boundary conditions, and output diagnostics are defined by the user in mere text files (some examples of which are given).   
 
 ## Coral v1.1
-Quicksaves (for each linearly coupled variable) are now stored in physical space. This modification has two benefits: solutions can be continued in time using a different resolution (e.g., it is common in fluid mechanics that transient regimes demands higher resolution than the following stationary regime, which can hence be studied with a more modest resolution); the user can easily tailor the initial condition. Last version: v1.1.1
+### Latest version: v1.1.1
+Quicksaves (for each linearly coupled variable) are now stored in physical space. This modification has two benefits: solutions can be continued in time using a different resolution (e.g., it is common in fluid mechanics that transient regimes demands higher resolution than the following stationary regime, which can hence be studied with a more modest resolution); the user can easily tailor the initial condition.
 
 
 ## Coral v1.0
