@@ -21,11 +21,11 @@ Now use the same `mpiexec` command as before and the simulation should restart s
 
 Modifying the resolution while continuing a run can be useful: one may increase the resolution to check convergence; conversely, one may decrease resolution after a brutal transient has passed and the system settles in some perhaps less demanding dynamics. In order to do that, the quicksave resolution must be adapted. We describe below how to proceed.
 
-Suppose that you have created `${PROJECTS}/test_3` that continues `${PROJECTS}/test_2`. Change your current directory to ${PROJECTS}, where you should have copied the python script `${CORAL}/etc/manage_dataDir_scripts/interpolate_checkpoints.py`. The call syntax is:
+Suppose that you have created `${PROJECTS}/test_3` that continues `${PROJECTS}/test_2`. Change your current directory to `${PROJECTS}`, where you should have copied the python script `${CORAL}/etc/manage_dataDir_scripts/interpolate_checkpoints.py`. The call syntax is:
 ```
 python interpolate_checkpoints.py old_folder/ new_folder/ newNXAA newNYAA newNZAA
 ```
-where `old_folder/` and `new_folder/` would be `test_2/` and `test_3/` in our example, and `newNXAA`, `newNYAA`, newNZAA` are the new values for the resolution *expressed in grid points (i.e. larger than the number of modes by a factor 3/2).* For instance:
+where `old_folder/` and `new_folder/` would be `test_2/` and `test_3/` in our example, and `newNXAA`, `newNYAA`, `newNZAA` are the new values for the resolution *expressed in grid points (i.e. larger than the number of modes by a factor 3/2).* For instance:
  
 ```
 python interpolate_checkpoints.py test_2/ test_3/ 192 192 192
