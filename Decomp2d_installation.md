@@ -6,6 +6,8 @@ Clone or download the source of the modified 2decomp library: `https://github.co
 Thereafter, we refer to the full path to this directory as  `${DECOMP2D_ROOT}`. Get in the directory. Many makefiles already exists for the library itself and examples. We merely need to create the `./src/Makefile.inc` and tweak it slightly for our needs. Get one of the template and start editing it with your favorite text editor:
 
 ``` 
+cd ${DECOMP2D_ROOT}
+mkdir ./include
 cp ./src/Makefile.inc.x86 ./src/Makefile.inc
 vi ./src/Makefile.inc
 ```
