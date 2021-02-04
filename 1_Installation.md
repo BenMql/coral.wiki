@@ -25,7 +25,7 @@ $ export CORAL_ROOT=$(PWD)
 * * *
 ## Defining compilation options and variables
 
-Use a brief shell scripts for defining environment variables, example of which are located in `${CORAL_ROOT}/etc/set_env_examples/`. In particular, `set_env_template.sh` provides guidance for writing a script for your own machine. 
+Use a brief shell scripts for defining environment variables, examples of which are located in `${CORAL_ROOT}/etc/set_env_examples/`. In particular, `set_env_template.sh` provides guidance for writing a script for your own machine. 
 
 ```
 $ cd ${CORAL_ROOT}
