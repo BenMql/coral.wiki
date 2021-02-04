@@ -24,9 +24,18 @@ A directory named `coral` is created. Make a mental note of the full path of thi
 
 * * *
 ## Defining compilation options and variables
-Copy to the directory `${CORAL_ROOT}` one of the shell scripts for defining environment variables, which are found in `${CORAL_ROOT}/etc/set_env_examples/`. If you don't find your machine in the list, get `set_env_template.sh` and edit the template so that environment variables are defined correctly on your machine. For clusters, `set_env_occigen.sh` may be a good starting point. *N.B.: set_env_blanca.sh and set_env_summit.sh are deprecated*
+Copy to the directory `${CORAL_ROOT}` one of the shell scripts for defining environment variables, which are found in `${CORAL_ROOT}/etc/set_env_examples/`. 
+
+In your machine is not in the list of provided scripts, `set_env_template.sh` is a detailled starting point that can be adapted for your needs. 
+
+```
+cp ./etc/set_env_examples/set_env_template.sh ./set_env_myMachine.sh
+vi set_env_myMachine.sh
+chmod +x set_env_myMachine.sh
+```
   
-Once you're happy with the environment-setting file, make it executable (`chmod +x set_env_myMachine.sh`). Optionnally, feel free to mail me clusters environment files, so that to build a database of examples for future users. 
+Optionnally, feel free to mail me clusters environment files, so that to build a database of examples for future users. 
+
 * * *
 ## Compilation
 From the `${CORAL_ROOT}` directory, source the script for creating environment variables and compile!
