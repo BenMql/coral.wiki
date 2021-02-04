@@ -14,31 +14,31 @@ Before we compile (and run) Coral, we need:
 * * *
 ## First installation
 
-Clone the git repository wherever it belongs on your computer. My personal habit is to gather all codes I develop in my `${HOME}/dev` directory. Cloning coral for the first time, I would type:
+Clone the git repository where suitable and define this folder as `${CORAL_ROOT}`:
 ```
-$ cd ${HOME}/dev
-$ git clone https://github.com/BenMql/coral.git
+$ cd /path/to/my/codes  
+$ git clone https://github.com/BenMql/coral.git .
+$ cd coral
+$ export CORAL_ROOT=$(PWD)
 ```
-A directory named `coral` is created. Make a mental note of the full path of this directory. We refer to it as `${CORAL_ROOT}` everywhere else on this wiki.  
-
 
 * * *
 ## Defining compilation options and variables
-Copy to the directory `${CORAL_ROOT}` one of the shell scripts for defining environment variables, which are found in `${CORAL_ROOT}/etc/set_env_examples/`. 
 
-If your machine is not in the list of provided scripts, `set_env_template.sh` is a detailled starting point that can be adapted for your needs. 
+Use a brief shell scripts for defining environment variables, example of which are located in `${CORAL_ROOT}/etc/set_env_examples/`. In particular, `set_env_template.sh` provides guidance for writing a script for your own machine. 
 
 ```
-cp ./etc/set_env_examples/set_env_template.sh ./set_env_myMachine.sh
-vi set_env_myMachine.sh
-chmod +x set_env_myMachine.sh
+$ cd ${CORAL_ROOT}
+$ cp ./etc/set_env_examples/set_env_template.sh ./set_env_myMachine.sh
+$ vi set_env_myMachine.sh
+$ chmod +x set_env_myMachine.sh
 ```
   
 Optionnally, feel free to mail me clusters environment files, so that to build a database of examples for future users. 
 
 * * *
 ## Compilation
-From the `${CORAL_ROOT}` directory, source the script for creating environment variables and compile!
+After creating the environment variables script, source it and compile:
 ```
 $ cd ${CORAL_ROOT}
 $ source ./set_env_myMachine.sh
