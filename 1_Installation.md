@@ -26,7 +26,7 @@ A directory named `coral` is created. Make a mental note of the full path of thi
 ## Defining compilation options and variables
 Copy to the directory `${CORAL_ROOT}` one of the shell scripts for defining environment variables, which are found in `${CORAL_ROOT}/etc/set_env_examples/`. 
 
-In your machine is not in the list of provided scripts, `set_env_template.sh` is a detailled starting point that can be adapted for your needs. 
+If your machine is not in the list of provided scripts, `set_env_template.sh` is a detailled starting point that can be adapted for your needs. 
 
 ```
 cp ./etc/set_env_examples/set_env_template.sh ./set_env_myMachine.sh
