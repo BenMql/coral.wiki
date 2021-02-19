@@ -7,7 +7,7 @@ Input files for the benchmark are located in the `{CORAL_ROOT}/etc/benchmarks/01
 
 The equations (and their linear stability) are detailed in [this jupyter notebook](https://github.com/BenMql/coral/blob/master/etc/benchmarks/01_Rayleigh_Benard_stressFree/benchmark_01_stressfree_rayleigh_benard.ipynb).
 
-Create a folder following [the standard procedure](./2_First_run.md), then copy the `coral.*` files there. Run the executable with a handful of cores. It stops after 10 minutes. One can then display the timeseries of kinetic energy:
+Create a folder following [the standard procedure](https://github.com/BenMql/coral/wiki/2_First_run), then copy the `coral.*` files there. Run the executable with a handful of cores. It stops after 10 minutes. One can then display the timeseries of kinetic energy:
 ```
 python plot_volAvg_timeseries.py uu vv ww
 ```
