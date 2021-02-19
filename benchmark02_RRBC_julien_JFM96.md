@@ -5,13 +5,13 @@ We complexify [benchmark 01](https://github.com/benmql/coral/wiki/benchmark01_ra
 + compare the turbulent heat transport in the stationary regime to values reported in the literature (Julien, Legg, McWilliams & Werne, J Fluid Mech. 1996),
 + illustrate the flexibility of Coral by implementing the governing equations in their primitive (velocity-pressure) formulation, or using a toroidal-poloidal potentials decomposition for velocity. Naturally, we check that the turbulent stationary regime are statistically identical, as expected.
 
-Input files for this benchmark are located in the `{CORAL_ROOT}/etc/benchmarks/02_RRBC_julienJFM96`, together with a python routine for the computation of the Nusselt number, and a [jupyter notebook](https://github.com/BenMql/coral/blob/master/etc/benchmarks/02_RRBC_julienJFM96/benchmark_02_RRBC_julien96.ipynb) that contains equations omitted here. 
+Input files for this benchmark are located in the `{CORAL_ROOT}/etc/benchmarks/02_RRBC_julienJFM96`, together with a python routine for the computation of the Nusselt number, and a [jupyter notebook](https://github.com/BenMql/coral/blob/master/etc/benchmarks/02_RRBC_julien_JFM96/benchmark_02_RRBC_julien96.ipynb) that contains equations omitted here. 
 
 
 ### Overview
 In this benchmark, we compute the fluid instability that develops when a layer of fluid is heated from below and cooled from the top in presence of rotation. The heat transport in the statistically steady state is computed and checked against values reported by Julien, Legg, McWilliams, and Werne (J. Fluid Mech. 1996). Further, suppposing an incompressible flow, we show how the problem can be formulated using velocity-pressure variables, or decomposing the velocity field using toroidal and poloidal potentials. 
 
-[### Governing equations](https://github.com/BenMql/coral/blob/master/etc/benchmarks/02_RRBC_julienJFM96/benchmark_02_RRBC_julien96.ipynb)
+[### Governing equations](https://github.com/BenMql/coral/blob/master/etc/benchmarks/02_RRBC_julien_JFM96/benchmark_02_RRBC_julien96.ipynb)
 
 ### Numerical simulation
 
