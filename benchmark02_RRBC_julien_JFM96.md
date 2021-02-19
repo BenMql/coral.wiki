@@ -1,5 +1,5 @@
 
-# Benchmark04: Rayleigh Benard convection
+# Benchmark02: Rayleigh Benard convection
 
 We complexify [benchmark 01](https://github.com/benmql/coral/wiki/benchmark01_rayleigh_benard) by adding global rotation to the setup. The purpose is two-fold: 
 + compare the turbulent heat transport in the stationary regime to values reported in the literature (Julien, Legg, McWilliams & Werne, J Fluid Mech. 1996),
