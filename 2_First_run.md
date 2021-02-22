@@ -10,7 +10,7 @@ To summarize:
 
 Let us get equipped by copying at the root of `${PROJECTS}` various useful scripts:
 
-```
+```bash
 cp ${CORAL_ROOT}/etc/manage_dataDir_scripts/* ${PROJECTS}/.
 ```
 
@@ -18,7 +18,7 @@ To give brief context, `dealiase_volumes.py` is a python scripts that dealiases 
 
 Let us modify this script to suit our needs. The `WHERE_TO` variable should contain the full path to the directory you wish to create. For a first test, a possibility is `WHERE_TO=${PROJECTS}/test_1` for example. After edition, save and source the script.
 
-```
+```bash
 source ./prepare_directory.sh
 ```
 The script creates the directory for the run, together with suitable subdirectories for the output of the code. The executable and useful post-processing python routines as also copied locally. It also copies input files, which we discuss now. 
@@ -30,11 +30,11 @@ The script creates the directory for the run, together with suitable subdirector
 
 Once all these files are properly set-up, we are ready to run.
 On a laptop/desktop machine, simply type the following command to run the codes on (e.g.) 6 cores.
-```
+```bash
 mpiexec -n 6 ./coral_LP.exe
 ```
 Don't forget to source `set_env_myMachine.sh` prior to execution for environment variables definitions, so that libraries can be found. Additionnally, if you want the output written in a file `output.txt` in the background, as opposed to displayed on the screen, type:
-```
+```bash
 source ${CORAL_ROOT}/set_env_myMachine.sh
 mpiexec -n 6 ./coral_LP.exe > output.txt &
 ```
@@ -44,7 +44,7 @@ On a supercomputer, first load the necessary modules with `module load`. The mod
 The code should now run and shut down after the timer expires.
 
 During the runs, you can monitor timeseries of the kinetic energy with the corresponding python script:
-```
+```bash
 python read_timeseries.py
 ```
 For more details on data visualisation, see [here](./data_visualisation)
