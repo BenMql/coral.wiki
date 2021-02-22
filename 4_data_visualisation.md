@@ -3,23 +3,23 @@
 * * *
 
 After your first run, the `Timeseries` subdirectory should contain a few files, depending on how you set up the `coral.timeseries` file:
-```
+```bash
 $ ls Timeseries/
 tFull_XYavg_z00023.dat  tFull_XYavg_z00035.dat  time.dat  tw_volAvg.dat  uu_volAvg.dat  vv_volAvg.dat  ww_volAvg.dat
 ```
 
 For plotting a family of volume-averaged timeseries, run the `plot_volAvg_timeseries.py` python routine with a list of variable as suffix. For instance, for timeseries of kinetic energy along each axis, type:
-```
+```bash
 python plot_volAvg_timeseries.py uu vv ww
 ```
 
 For horizontally-averaged quantities, run the `plot_xyAvg_timeseries.py` python routine, with a list of pairs of names and indices for z. For instance, for plotting the full temperature field at index 23 and 35, enter:
-```
+```bash
 python plot_xyAvg_timeseries.py tFull 23 tFull 35
 ```
 
 Upon examination of these files, you will soon realize that plotting the timeseries contained in the file `my_var.dat` as a function of time can be as simple as:
-```
+```python
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -39,7 +39,7 @@ plt.show()
 By default Coral exports volume on the full colocation grid. For clarity, we recall that if (Nx,Ny,Nz) modes are requested by the user in the `coral.parameters.in` file, alias-free quadratic terms are computed on a grid the size (3/2 Nx, 3/2 Ny, 3/2 Nz). Volumes are exported in the `./Volumes` subdirectory of a given run. Full-grid volumes can be recognized by their `_full.dat` suffix.
 
 Considering that the grid-size is larger than the actual number of modes (due to the dealiasing procedure), keeping these "full" files is wasteful. We could interpolate these volumes on a looser grid the size (Nx, Ny, Nz) without loosing information, saving a factor 27/8 in disk space. From your `${PROJECTS}` directory, all the "full" volumes of the `my_run` folder will be interpolated on a smaller grid with the command:
-```
+```bash
 python dealiase_volumes.py ./my_run/
 ```
 After completion of the call, the folder `${PROJECTS}/my_run/Volumes` will contain both full files and dealiased (smaller) files, recognizable with their `_twoThirds.dat` prefix. Full files may be erased at this point.
@@ -47,7 +47,7 @@ After completion of the call, the folder `${PROJECTS}/my_run/Volumes` will conta
 ## By hand
 
 Any file in the folder `${PROJECTS}/my_run/Volumes` can be loaded into a numpy array using:
-```
+```python
 # for full files
 a = np.fromfile('./filename_full.dat', dtype=np.float_).reshape(3*NX//2,3*NY//2,3*NZ//2)
 # for dealiased files
@@ -65,11 +65,11 @@ Although it is convenient to be able to read the data yourself, for convenience,
 A python class for loading (and processing) volumes exists in `process_data.py`. Let us get familiar with this class working on an example in an interactive python session (I like ipython; Jupyter is also very popular). Once you're familiar with the functionalities, use them in your own python scripts.
 
 In the following, `In[]` and `Out[]` are the iPython interface, and of course should be ignored. Start by loading the class:
-```
+```ipython
 In [1]: from process_data import plane_layer_volume
 ```
 Load some volumes into the class instance--let us name it `a`. Suppose we are interested in three variables--the first linear variable, the second quadratic variable, the fourth linear variable, as defined in `coral.equations`--at timestep 200:
-```
+```ipython
 In [2]: a = plane_layer_volume( list_var_str=['linear_var01', 'quadra_var02', 'linear_var04'], time_int=200)
 ```
 The class contains a look-up table, which displays a confirmation of which volumes are currently loaded :
