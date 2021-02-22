@@ -15,11 +15,11 @@ Before we compile (and run) Coral, we need:
 ## First installation
 
 Clone the git repository where suitable and define this folder as `${CORAL_ROOT}`:
-```
-$ cd /path/to/my/codes  
-$ git clone https://github.com/BenMql/coral.git .
-$ cd coral
-$ export CORAL_ROOT=$(PWD)
+```bash
+cd /path/to/my/codes  
+git clone https://github.com/BenMql/coral.git .
+cd coral
+export CORAL_ROOT=$(PWD)
 ```
 
 * * *
@@ -27,11 +27,11 @@ $ export CORAL_ROOT=$(PWD)
 
 Use a brief shell scripts for defining environment variables, examples of which are located in `${CORAL_ROOT}/etc/set_env_examples/`. In particular, `set_env_template.sh` provides guidance for writing a script for your own machine. 
 
-```
-$ cd ${CORAL_ROOT}
-$ cp ./etc/set_env_examples/set_env_template.sh ./set_env_myMachine.sh
-$ vi set_env_myMachine.sh
-$ chmod +x set_env_myMachine.sh
+```bash
+cd ${CORAL_ROOT}
+cp ./etc/set_env_examples/set_env_template.sh ./set_env_myMachine.sh
+vi set_env_myMachine.sh
+chmod +x set_env_myMachine.sh
 ```
   
 Optionnally, feel free to mail me clusters environment files, so that to build a database of examples for future users. 
@@ -39,10 +39,10 @@ Optionnally, feel free to mail me clusters environment files, so that to build a
 * * *
 ## Compilation
 After creating the environment variables script, source it and compile:
-```
-$ cd ${CORAL_ROOT}
-$ source ./set_env_myMachine.sh
-$ make clean pencils
+```bash
+cd ${CORAL_ROOT}
+source ./set_env_myMachine.sh
+make clean pencils
 ```
 This will create the executable `S{CORAL_ROOT}/build/coral_LP.exe`
 [Forgetting to source `set_env_myMachine.sh` before compilation or execution is a frequent source of errors](./Word_of_caution_env_script)
