@@ -16,7 +16,7 @@ In this benchmark, we compute the fluid instability that develops when a layer o
 ### Numerical simulation
 
 Prepare a directory for this benchmark, where you copy the content of this folder. The input files are setup for reproducing the third no-slip case reported in Julien et al., J. Fluid Mech. 1996 (see their Table 1, p248): using `Pr = 1`, `Ra=2.81e5` and `E = 0.0014142...`, in a `(2,2,1)` box. Before running the executable, depending on which formulation you wish to use, enter one of the following 
-```
+```bash
 cp coral.equations.velocityPressure coral.equations
 cp coral.equations.toroidalPoloidal coral.equations
 ```
@@ -26,9 +26,9 @@ The `coral.paramaters.in` file defines the numbers of alias-free modes to `(NX,N
 The output file `coral.timeseries` is set to record timeseries of horizontally-averages temperature at the top (first gridpoint `z=1`) and at the bottom (last gridpoint `z=72`). We use these timeseries to compute the Nusselt number (heat flux). Run the code using a handful of cores (possibly on a laptop), ideally for a few tens of thousand of timesteps. For reference, on 20 Intel Skylake cores, using the velocity-pressure formulation, one timestep takes approximately 0.27 seconds (i.e. 5.4 core-seconds). On the same machine, the toroidal-poloidal velocity decomposition run is 25% faster, and takes 0.20 wallclock seconds (i.e. 4.0 core-seconds).
 
 A posteriori, you can compute the Nusselt number using `compute_nusselt.py`. Both formulation yield to a similar Nusselt number:
-```
-$ cd /path/to/my/velocityPressureRun/
-$ python compute_nusselt.py 
+```bash
+cd /path/to/my/velocityPressureRun/
+python compute_nusselt.py 
 ===================================================
 ===================================================
 nusselt top (1/4):    4.797475404828448
@@ -44,8 +44,8 @@ nusselt bottom (4/4): 4.758308333471894
 Neglecting the first quarter of the timeseries,
 the mean Nusselt number is: 4.76905366624831
 and the standard deviation: 0.009934859274015244
-$ cd /path/to/my/toroidalPoloidalRun/
-$ python compute_nusselt.py 
+cd /path/to/my/toroidalPoloidalRun/
+python compute_nusselt.py 
 ===================================================
 ===================================================
 nusselt top (1/4):    4.6867197771960605
@@ -66,8 +66,8 @@ and the standard deviation: 0.009187540842645432
 ![heat_flux_timeseries](http://www.normalesup.org/~benmiquel/pictures/benchmark_02/heat_flux_timeseries.png)
 
 The timeseries of the heat flux are very similar for both formulations. We can also display the temperature slice at the last grid-point (`z00072`), i.e. slightly above the bottom plate. This field is proportional to the heat flux through the bottom plate, and thus gives an instantaneous map of heat transfers. Both formulations yield similar fields.
-```
-$ python3 colorplot_slice.py 
+```bash
+python3 colorplot_slice.py 
 Linear (l) or Quadratic (q) variable? [l/q] >> l
 Var. number? [integer]                      >> 4
 Slice position? [eg x00001, y00512, z00064] >> z00072
