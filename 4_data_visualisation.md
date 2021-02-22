@@ -4,7 +4,7 @@
 
 After your first run, the `Timeseries` subdirectory should contain a few files, depending on how you set up the `coral.timeseries` file:
 ```bash
-$ ls Timeseries/
+ls Timeseries/
 tFull_XYavg_z00023.dat  tFull_XYavg_z00035.dat  time.dat  tw_volAvg.dat  uu_volAvg.dat  vv_volAvg.dat  ww_volAvg.dat
 ```
 
@@ -65,27 +65,27 @@ Although it is convenient to be able to read the data yourself, for convenience,
 A python class for loading (and processing) volumes exists in `process_data.py`. Let us get familiar with this class working on an example in an interactive python session (I like ipython; Jupyter is also very popular). Once you're familiar with the functionalities, use them in your own python scripts.
 
 In the following, `In[]` and `Out[]` are the iPython interface, and of course should be ignored. Start by loading the class:
-```ipython
+```python
 In [1]: from process_data import plane_layer_volume
 ```
 Load some volumes into the class instance--let us name it `a`. Suppose we are interested in three variables--the first linear variable, the second quadratic variable, the fourth linear variable, as defined in `coral.equations`--at timestep 200:
-```ipython
+```python
 In [2]: a = plane_layer_volume( list_var_str=['linear_var01', 'quadra_var02', 'linear_var04'], time_int=200)
 ```
 The class contains a look-up table, which displays a confirmation of which volumes are currently loaded :
-```
+```python
 In [3]: a.lut  
 Out[3]: ['linear_var01', 'quadra_var02', 'linear_var04']
 ```
 The volumes that correspondant to variable `a.lut[i]` (with `i` an integer) is stored in `a.dat[i]` in the form of a rank-3 numpy array, e.g.:
-```
+```python
 In [4]: a.dat[2].shape    
 Out[4]: (64, 64, 48)
 ```
 
 ### Differentiating Volumes
 Volumes can be differentiated by calling `.xdiff`, `.ydiff` or `.zdiff` methods, and providing their index. For differentiating w.r.t. z `quadra_var02`, located at index 1 according to the look-up table (recall that python is 0-based indexing...)enter:
-``` 
+```python
 In [5]: a.zdiff(1)
 # possibly displays an efficiency warning. should be ignored
 In [6]: # let us check that a new volume has been created and added to the list:
@@ -107,7 +107,7 @@ Out[12]:
 
 ### Horizontal averaging, Vertical profiles
 Volumes can be horizontally averaged using `.horizontally_average(index)`. This appends a profile (i.e. a rank-1 array that depends on z only) to the list `a.profile`. This list is referenced by a separate look-up table: `a.lut_profiles`. Very similarly to volumes, the profile listed as `a.lut_profiles[i]` (with `i` an index) is stored as a rank-1 numpy array in `a.profiles[i]`:
-```
+```python
 In [24]: a.horizontally_average(1)
 In [25]: a.horizontally_average(3)
 In [26]: a.lut_profiles          
@@ -118,7 +118,7 @@ Out[28]: (48,)
 ### Display profiles
 
 Profiles have values on the Gauss-Chebyshev grid, with is the `a.zgrid` attribute. For plotting a profile, we merely need to do:
-```
+```python
 In [30]: import matplotlib.pyplot as plt                                                                              
 In [31]: plt.plot(a.profiles[0], a.zgrid) #this results in a "vertical" plot
 Out[31]: [<matplotlib.lines.Line2D at 0x7f8f3e5eb0b8>]
@@ -127,7 +127,7 @@ In [32]: plt.show()
 
 ### Display slices of a volume
 Display a slice of a given volume with `.plot_slice`. The keyword argument `varInt` refers to the volume position in the look-up table (starting at 0). A second keyword argument must be entered: `x=i` or `y=i` or `z=i`, depending on the kind of slice, where `i` is the index on the colocation grid. (Reminder: the Gauss Chebyshev grid is upside down: `0` is the top, the endpoint `-1` is the bottom.):
-```
+```python
 In [33]: fig=a.plot_slice(varInt=4, z=10)
 In [34]: fig
 Out[34]: <Figure size 640x480 with 1 Axes>
@@ -152,7 +152,7 @@ In sum, slices files may have names such as `linear_var01_z00032_time00000200_fu
 ### Colorplot with `colorplot_slice.py`
 
 Among the python scripts that are automatically copied by the `prepare_directory.sh` script during the creation of a new folder for a run, you will find `colorplot_slice.py`. This script is useful for plotting any data that is in the `./Slices` folder. From a terminal, call the python script, and follow the guidance offered by the prompt:
-```
+```bash
 [ben@occigen]> python3 colorplot_slice.py 
 Linear (l) or Quadratic (q) variable? [l/q] >> l
 Var. number? [integer]                      >> 4
@@ -160,14 +160,14 @@ Slice position? [eg x00001, y00512, z00064] >> y00001
 Time? [integer]                             >> 7000
 ```
 Alternatively, you can provide a [matplotlib colormap](https://matplotlib.org/3.1.0/tutorials/colors/colormaps.html) name as command line argument, e.g.:
-```
+```bash
 [ben@occigen]> python3 colorplot_slice.py RdYlBu
 ``` 
 
 ### Advanced usage
 
 For opening slices by hand, remember the index ordering : Z is fastest than Y which is fastest than X. Also remember that, by contrast with volumes, slices are not dealiased. They are always plotted on the full grid, with the 3/2 factor along both directions. Hence, to load an XY-, a YZ-, or an XZ-slice into a numpy array, use:
-```
+```python
 XYSlice = np.fromfile('./Slices/varName_z00014_time00000200_full.dat', dtype=np.float_).reshape(3*NX//2, 3*NY//2)
 XZSlice = np.fromfile('./Slices/varName_y00010_time00001000_full.dat', dtype=np.float_).reshape(3*NX//2, 3*NZ//2)
 YZSlice = np.fromfile('./Slices/varName_x00001_time00001000_full.dat', dtype=np.float_).reshape(3*NY//2, 3*NZ//2)
