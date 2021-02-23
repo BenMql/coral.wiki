@@ -7,7 +7,7 @@ Before we compile (and run) Coral, we need:
 + a Fortran compiler (gfortran, ifort, ...)
 + a MPI implementation (openmpi, mpich, ...) [Use openmpi if you can](./Word_of_caution_MPI_implementation)
 + the FFTW3 library. Installation is well documented on FFTW3's website. It may be as simple as: un-tar the archive, run the configure script, `make` and `make install`. Only sequential routines are called, no need to compile with mpi support.  [Be sure to use fftw3, and not intel MKL's wrappers](./Word_of_caution_fftw)
-+ the MKL library, obtained from Intel's website after a free registration. Installation is reasonnably straightforward using the script they provide
++ the MKL library, obtained from Intel's website after a free registration. Installation is reasonnably straightforward using the script they provide [e.g., there](https://software.intel.com/content/www/us/en/develop/tools/oneapi/base-toolkit/download.html)
 + on clusters, all the above is accessible via modules. 
 + the last requirement is the patched `2decomp&fft` library. This is the only dependency which needs manual installation on clusters. Fortunately, the installation is relatively straighforward [and detailled there,](./Decomp2d_installation)
 
@@ -17,9 +17,9 @@ Before we compile (and run) Coral, we need:
 Clone the git repository where suitable and define this folder as `${CORAL_ROOT}`:
 ```bash
 cd /path/to/my/codes  
-git clone https://github.com/BenMql/coral.git .
+git clone https://github.com/BenMql/coral.git $PWD
 cd coral
-export CORAL_ROOT=$(PWD)
+export CORAL_ROOT=${PWD}
 ```
 
 * * *
