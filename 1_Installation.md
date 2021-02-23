@@ -19,7 +19,7 @@ Clone the git repository where suitable and define this folder as `${CORAL_ROOT}
 cd /path/to/my/codes  
 git clone https://github.com/BenMql/coral.git $PWD
 cd coral
-export CORAL_ROOT=${PWD}
+export CORAL_ROOT=${PWD}/
 ```
 
 * * *
