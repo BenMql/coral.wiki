@@ -49,4 +49,4 @@ During the runs, you can monitor timeseries of the kinetic energy with the corre
 ```bash
 python read_timeseries.py
 ```
-For more details on data visualisation, see [here](./data_visualisation)
+For more details on data visualisation, see [here](./4_data_visualisation)
