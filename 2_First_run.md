@@ -16,7 +16,7 @@ cp ${CORAL_ROOT}/etc/manage_dataDir_scripts/* ${PROJECTS}/.
 
 To give brief context, `dealiase_volumes.py` is a python scripts that dealiases volume outputs (making volumes smaller by a factor 27/8!!); `dealiase_and_tar.sh` is a bash script that dealiases a list of runs, and archive them in a tarball, which is particularly useful on clusters. We will come back to those scripts later. For the time being, our focus is on `prepare_directory.sh`, a script that you will use whenever you need to create a new directory for a new run.
 
-Let us modify this script to suit our needs. The `WHERE_TO` variable should contain the full path to the directory you wish to create. For a first test, a possibility is `WHERE_TO=${PROJECTS}/test_1` for example. After edition, save and source the script.
+Let us modify this script to suit our needs. The `WHERE_TO` variable should contain the full path to the directory you wish to create. For a first test, a possibility is `WHERE_TO=${PROJECTS}/test_1` for example. After editing, save and source the script.
 
 ```bash
 source ./prepare_directory.sh
@@ -33,6 +33,8 @@ On a laptop/desktop machine, simply type the following command to run the codes 
 ```bash
 mpiexec -n 6 ./coral_LP.exe
 ```
+For reference, the memory requirements for the Rayleigh-Benard equations using (64,64,48) modes are: 1.5GB when using 1 core; 1.7GB when using 6 cores; 2.2GB when using 20 cores. The slight drift in memory usage when using more cores comes from auxiliary buffers allocated by the `2decomp&fft` library for implementing transposes. 
+
 Don't forget to source `set_env_myMachine.sh` prior to execution for environment variables definitions, so that libraries can be found. Additionnally, if you want the output written in a file `output.txt` in the background, as opposed to displayed on the screen, type:
 ```bash
 source ${CORAL_ROOT}/set_env_myMachine.sh
