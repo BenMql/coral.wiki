@@ -1,4 +1,4 @@
-# Timeseries
+# Time series
 
 * * *
 
@@ -8,7 +8,7 @@ ls Timeseries/
 tFull_XYavg_z00023.dat  tFull_XYavg_z00035.dat  time.dat  tw_volAvg.dat  uu_volAvg.dat  vv_volAvg.dat  ww_volAvg.dat
 ```
 
-For plotting a family of volume-averaged timeseries, run the `plot_volAvg_timeseries.py` python routine with a list of variable as suffix. For instance, for timeseries of kinetic energy along each axis, type:
+For plotting a family of volume-averaged time series, run the `plot_volAvg_timeseries.py` python routine with a list of variable as suffix. For instance, for time series of kinetic energy along each axis, type:
 ```bash
 python plot_volAvg_timeseries.py uu vv ww
 ```
@@ -18,7 +18,7 @@ For horizontally-averaged quantities, run the `plot_xyAvg_timeseries.py` python 
 python plot_xyAvg_timeseries.py tFull 23 tFull 35
 ```
 
-Upon examination of these files, you will soon realize that plotting the timeseries contained in the file `my_var.dat` as a function of time can be as simple as:
+Upon examination of these files, you will soon realize that plotting the time series contained in the file `my_var.dat` as a function of time can be as simple as:
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -36,7 +36,7 @@ plt.show()
 
 ## Full vs dealiased data
 
-By default Coral exports volume on the full colocation grid. For clarity, we recall that if (Nx,Ny,Nz) modes are requested by the user in the `coral.parameters.in` file, alias-free quadratic terms are computed on a grid the size (3/2 Nx, 3/2 Ny, 3/2 Nz). Volumes are exported in the `./Volumes` subdirectory of a given run. Full-grid volumes can be recognized by their `_full.dat` suffix.
+By default Coral exports volume on the full collocation grid. For clarity, we recall that if (Nx,Ny,Nz) modes are requested by the user in the `coral.parameters.in` file, alias-free quadratic terms are computed on a grid the size (3/2 Nx, 3/2 Ny, 3/2 Nz). Volumes are exported in the `./Volumes` subdirectory of a given run. Full-grid volumes can be recognized by their `_full.dat` suffix.
 
 Considering that the grid-size is larger than the actual number of modes (due to the dealiasing procedure), keeping these "full" files is wasteful. We could interpolate these volumes on a looser grid the size (Nx, Ny, Nz) without loosing information, saving a factor 27/8 in disk space. From your `${PROJECTS}` directory, all the "full" volumes of the `my_run` folder will be interpolated on a smaller grid with the command:
 ```bash
@@ -55,7 +55,7 @@ a = np.fromfile('./filename_twoThirds.dat', dtype=np.float_).reshape(NX,NY,NZ)
 ```
 Notice that data is stored with Z being the fastest index (contiguous in memory), and X being the slowest. 
 
-Finally the colocation grid is equispaced in the X and Y direction, as it should be for Fourier modes. The Gauss-Chebyshev grid is used along Z. 
+Finally the collocation grid is equispaced in the X and Y direction, as it should be for Fourier modes. The Gauss-Chebyshev grid is used along Z. 
 
 Although it is convenient to be able to read the data yourself, for convenience, you may prefer to use the python class provided in `process_data.py`. This class, described below, takes care of all the technicalities (determining the resolution, defining grids, etc.) for you, so that your focus can be on exploring the data, as opposed to python book-keeping.
 
@@ -77,7 +77,7 @@ The class contains a look-up table, which displays a confirmation of which volum
 In [3]: a.lut  
 Out[3]: ['linear_var01', 'quadra_var02', 'linear_var04']
 ```
-The volumes that correspondant to variable `a.lut[i]` (with `i` an integer) is stored in `a.dat[i]` in the form of a rank-3 numpy array, e.g.:
+The volumes that corresponds to variable `a.lut[i]` (with `i` an integer) is stored in `a.dat[i]` in the form of a rank-3 numpy array, e.g.:
 ```python
 In [4]: a.dat[2].shape    
 Out[4]: (64, 64, 48)
@@ -126,7 +126,7 @@ In [32]: plt.show()
 ```
 
 ### Display slices of a volume
-Display a slice of a given volume with `.plot_slice`. The keyword argument `varInt` refers to the volume position in the look-up table (starting at 0). A second keyword argument must be entered: `x=i` or `y=i` or `z=i`, depending on the kind of slice, where `i` is the index on the colocation grid. (Reminder: the Gauss Chebyshev grid is upside down: `0` is the top, the endpoint `-1` is the bottom.):
+Display a slice of a given volume with `.plot_slice`. The keyword argument `varInt` refers to the volume position in the look-up table (starting at 0). A second keyword argument must be entered: `x=i` or `y=i` or `z=i`, depending on the kind of slice, where `i` is the index on the collocation grid. (Reminder: the Gauss Chebyshev grid is upside down: `0` is the top, the endpoint `-1` is the bottom.):
 ```python
 In [33]: fig=a.plot_slice(varInt=4, z=10)
 In [34]: fig
@@ -145,7 +145,7 @@ In [37]: fig.show()
 Above, we have learned how to slice a volume. Of course, it is possible to directly export a slice on the disk at runtime. These slices are stored in the folder `./Slices` of a given run. The filename format is: `varName_kindOfSlice_timeInteger_full.dat` where:
 + `varName` is either `linear_var??` or `quadra_var??` with `??` a (possibly zero-padded) integer that refers to the variable, as defined in `coral.equations`.  
 + `kindOfSlice` informs us on which index (x,y, or z) is kept constant. The value of this index follows, padded by zeros on 5 characters.
-+ `timeInteger` refers to the timestep of the given output, padded on 8 characters.
++ `timeInteger` refers to the time step of the given output, padded on 8 characters.
 
 In sum, slices files may have names such as `linear_var01_z00032_time00000200_full.dat` or `quadra_var04_z00014_time00000300_full.dat`.
 

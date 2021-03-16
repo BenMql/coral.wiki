@@ -4,7 +4,7 @@
 ## Overview
 * * * 
 
-Equations can be input in the form of a text file, some example of which are found in `{CORAL_ROOT}/etc/coral_equations_examples/` (among them, `coral.equations.RBC_primitiveVars_Vanilla` implements rotating Rayleigh-Benard convection, in the primitive variables formulations). Here we offer a reference for the structure of these files. The reader is advised to consult tutorials available in the form of jupyter notebooks [in the coral/doc repository](https://www.github.com/BenMql/coral/tree/master/doc). 
+Equations can be input in the form of a text file, some example of which are found in `{CORAL_ROOT}/etc/coral_equations_examples/` (among them, `coral.equations.RBC_primitiveVars_Vanilla` implements rotating Rayleigh-Bénard convection, in the primitive variables formulations). Here we offer a reference for the structure of these files. The reader is advised to consult tutorials available in the form of jupyter notebooks [in the coral/doc repository](https://www.github.com/BenMql/coral/tree/master/doc). 
 
 ## Syntax
 
@@ -21,13 +21,13 @@ First, we define numerical parameters, in the format:
 ```
 >>Param :: paramName := paramValue <<
 ```
-where paramName is a string use to refer to the parameter (`Prandtl`, `iEkman`, `RayleighPr`, etc.), and paramValue is a real, double precision number in fortran syntax (2.5d0, 1.d7, 2.d-6). Remember that numerical prefactors that enter the equations and cannot be absorbed in other numerical parameters have to be defined as well, such that:
+where `paramName` is a string use to refer to the parameter (`Prandtl`, `iEkman`, `RayleighPr`, etc.), and `paramValue` is a real, double precision number in Fortran syntax (2.5d0, 1.d7, 2.d-6). Remember that numerical prefactors that enter the equations and cannot be absorbed in other numerical parameters have to be defined as well, such that:
 ```
 >>Param :: two := 2.0d0 <<
 >>Param :: mThree := -3.0d0 <<
 ```
 
-Most users are interested in systems forced by linear instability (e.g. Rayleigh-Benard convection) of by sources that do not depend on geometrical parameters (e.g. the homogeneous forcing in Poiseuille flows). These users can skip what follows and jump to the next section `Linearly coupled variables`. 
+Most users are interested in systems forced by linear instability (e.g. Rayleigh-Bénard convection) of by sources that do not depend on geometrical parameters (e.g. the homogeneous forcing in Poiseuille flows). These users can skip what follows and jump to the next section `Linearly coupled variables`. 
 
 Some, however, may be interested in sources that do depend on a geometrical parameter (e.g. the exponential skin depth when modelling radiative heating, see Lepot et al. PNAS 2017, Bouillaut et al. JFM 2019 or Miquel et al. JFM 2020). In these cases, the value of the source parameters must be entered after the tag `>>sourceParam` followed by the hard-coded parameter name (see `coral/src/layer_pencils/LP_user_sources_definitions.f90). For instance:
 ```

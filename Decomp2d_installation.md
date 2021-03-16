@@ -13,7 +13,7 @@ vi ./src/Makefile.inc
 make
 ```
 
-Some precisions on the dependency requirements: the regular version of `2decomp&fft` can be linked against many different Fourier transform libraries. Here, we are using a tweaked version, which accepts only linking against a modern version of `fftw3` (i.e. with a `fftw3.f03` file, as opposed to the legacy `fftw` which by now is very uncommon). The library has been tweaked with the standard fftw library in mind, not MKL's version (which should be avoided). 
+Some precisions on the dependency requirements: the regular version of `2decomp&fft` can be linked against many different Fourier transform libraries. Here, we are using a tweaked version, which accepts only linking against a modern version of `fftw3` (i.e. with a `fftw3.f03` file, as opposed to the legacy `fftw` which by now is very uncommon). The library has been tweaked with the standard fftw library in mind, not the MKL version (which should be avoided). 
 * * *
 * * * 
 [Back to home](./Home)

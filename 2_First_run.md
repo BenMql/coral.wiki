@@ -1,5 +1,5 @@
 
-Now that the code is compiled, and the executable has been created in `${CORAL_ROOT}`, we can run it. A recommended workflow is to create a different directory for your runs. We will call this your `${PROJECTS}` repository. (For instance, on my machine `PROJECTS=/data/plane_layer`.)
+Now that the code is compiled, and the executable has been created in `${CORAL_ROOT}`, we can run it. A recommended work-flow is to create a different directory for your runs. We will call this your `${PROJECTS}` repository. (For instance, on my machine `PROJECTS=/data/plane_layer`.)
 
 To summarize:
 
@@ -25,7 +25,7 @@ The script creates the directory for the run, together with suitable subdirector
 
 + [coral.equations](./Input_file_equations) defines the set of PDEs that are going to be time-stepped. Incidentally, it defines the name of variables, which we need for the output routines below.
 + [coral.parameters.in](./Input_file_parameters) defines some general parameters: resolution, time-stepper, CFL, timer before shutting down, initial conditions, etc.
-+ [coral.timeseries](./Input_file_timeseries) contains a list of variables we want output as timeseries
++ [coral.timeseries](./Input_file_timeseries) contains a list of variables we want output as time series
 + [coral.usrOutput](./Input_file_usrOutput) contains a list of profiles, slices, and volumes of variables we want exported to the disk as the simulation marches forward.
 
 Once all these files are properly set-up, we are ready to run.
@@ -33,20 +33,20 @@ On a laptop/desktop machine, simply type the following command to run the codes 
 ```bash
 mpiexec -n 6 ./coral_LP.exe
 ```
-For reference, the memory requirements for the Rayleigh-Benard equations using (64,64,48) modes are: 1.5GB when using 1 core; 1.7GB when using 6 cores; 2.2GB when using 20 cores. The slight drift in memory usage when using more cores comes from auxiliary buffers allocated by the `2decomp&fft` library for implementing transposes. 
+For reference, the memory requirements for the Rayleigh-Bénard equations using (64,64,48) modes are: 1.5GB when using 1 core; 1.7GB when using 6 cores; 2.2GB when using 20 cores. The slight drift in memory usage when using more cores comes from auxiliary buffers allocated by the `2decomp&fft` library for implementing transposes. 
 
-Don't forget to source `set_env_myMachine.sh` prior to execution for environment variables definitions, so that libraries can be found. Additionnally, if you want the output written in a file `output.txt` in the background, as opposed to displayed on the screen, type:
+Don't forget to source `set_env_myMachine.sh` prior to execution for environment variables definitions, so that libraries can be found. Additionally, if you want the output written in a file `output.txt` in the background, as opposed to displayed on the screen, type:
 ```bash
 source ${CORAL_ROOT}/set_env_myMachine.sh
 mpiexec -n 6 ./coral_LP.exe > output.txt &
 ```
 
-On a supercomputer, first load the necessary modules with `module load`. The modules necessary for execution are identical to the requirements for compilation: an MPI implementation, the intel MKL library, and the FFTW library (again, Vanilla, *not* Intel). 
+On a supercomputer, first load the necessary modules with `module load`. The modules necessary for execution are identical to the requirements for compilation: an MPI implementation, the Intel MKL library, and the FFTW library (again, Vanilla, *not* Intel). 
 
 The code should now run and shut down after the timer expires.
 
-During the runs, you can monitor timeseries of the kinetic energy with the corresponding python script:
+During the runs, you can monitor time series of the kinetic energy with the corresponding python script:
 ```bash
 python read_timeseries.py
 ```
-For more details on data visualisation, see [here](./4_data_visualisation)
+For more details on data visualisation, see [here](./4_data_visualisation).

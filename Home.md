@@ -24,7 +24,7 @@ The current version is v1.1.5 ([History](./versions).)
 + [Common issues](./6_Common_issues)
 
 ### Benchmarks and examples
-+ [Rayleigh-Benard](./benchmark01_rayleigh_benard)
-+ [Rotating Rayleigh-Benard](./benchmark02_RRBC_julien_JFM96)
++ [Rayleigh-Bénard](./benchmark01_rayleigh_benard)
++ [Rotating Rayleigh-Bénard](./benchmark02_RRBC_julien_JFM96)
 
 ![coral.jpg](http://www.normalesup.org/~benmiquel/misc/coral.jpg)

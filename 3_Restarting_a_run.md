@@ -38,5 +38,3 @@ Next, modify `./test_3/coral.parameters.in` so that the number of modes is consi
 128         ! 03 ! (INT) ... along Z         ! 03 !
 ```
 You can now start `test_3` to continue in time the solution found in `test_2`, but with a better resolution.
-
-
