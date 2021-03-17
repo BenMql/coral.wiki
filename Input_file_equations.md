@@ -4,7 +4,7 @@
 ## Overview
 * * * 
 
-	Equations can be input in the form of a text file, some example of which are found in `{CORAL_ROOT}/etc/coral_equations_examples/` (among them, `coral.equations.RBC_primitiveVars_Vanilla` implements rotating Rayleigh-Bénard convection, in the primitive variables formulations). Here we offer a reference for the structure of these files. The reader is advised to consult tutorials available in the form of jupyter notebooks [in the coral/doc repository](https://www.github.com/BenMql/coral/tree/master/doc). More tutorials will be added with time. Alternatively, benchmarks in both this wiki and the [in the coral/etc/benchmarks repository](https://www.github.com/BenMql/coral/tree/master/etc/benchmarks) provide starting points for flows under the influence of buoyancy, rotation, and magnetic fields.
+Equations can be input in the form of a text file, some example of which are found in `{CORAL_ROOT}/etc/coral_equations_examples/` (among them, `coral.equations.RBC_primitiveVars_Vanilla` implements rotating Rayleigh-Bénard convection, in the primitive variables formulations). Here we offer a reference for the structure of these files. The reader is advised to consult tutorials available in the form of jupyter notebooks [in the coral/doc repository](https://www.github.com/BenMql/coral/tree/master/doc). More tutorials will be added with time. Alternatively, benchmarks in both this wiki and the [in the coral/etc/benchmarks repository](https://www.github.com/BenMql/coral/tree/master/etc/benchmarks) provide starting points for flows under the influence of buoyancy, rotation, and magnetic fields.
 
 ## Syntax
 
