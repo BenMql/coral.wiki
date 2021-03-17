@@ -2,6 +2,9 @@
 * * *
 * * * 
 
+Over time, this section and the pages linked below will become more detailled. For now, Coral contains benchmarks that advantageously complement and examplify the information here (see `/etc/benchmarks/` and the benchmark pages of this wiki).
+
+* * * 
 ## List of input files
 * * * 
 
