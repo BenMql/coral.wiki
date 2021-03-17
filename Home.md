@@ -26,5 +26,6 @@ The current version is v1.1.5 ([History](./versions).)
 ### Benchmarks and examples
 + [Rayleigh-Bénard](./benchmark01_rayleigh_benard)
 + [Rotating Rayleigh-Bénard](./benchmark02_RRBC_julien_JFM96)
++ [Rotating convective dynamo](./benchmark03_rotating_convective_MHD)
 
 ![coral.jpg](http://www.normalesup.org/~benmiquel/misc/coral.jpg)
