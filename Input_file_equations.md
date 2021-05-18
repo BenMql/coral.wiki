@@ -147,11 +147,11 @@ Three kinds of contributions can enter the equations: linear terms in the time-d
 + the variable can be differentiated (`dx`, `dy`) or integrated (`Iz`, with an upper-case `I`)
 + single dots '.' in between these parameters/factors/variables to serve as mortar
 
-In addition, the user may include volume forces with the prefix: `>>add_rhs_source`, followed by the reference to a body force / volumic source term defined in `coral/src/layer_pencils/LP_user_sources_definition.f90`. This source term can be manipulated (integrated, multiplied by prefactors...) as others. For instance:
+In addition, the user may include volume forces with the prefix: `>>add_rhs_source`, followed by the reference to a body force / volumic source term defined in `coral/src/layer_pencils/LP_user_sources_definitions.f90`. This source term can be manipulated (integrated, multiplied by prefactors...) as others. For instance:
 ```
 >>add_rhs_source :: + Iz.Iz.source01 <<
 ```
-The user can modify `coral/src/layer_pencils/LP_user_sources_definition.f90` to include more sources forms. 
+The user can modify `coral/src/layer_pencils/LP_user_sources_definitions.f90` to include more sources forms. 
 
 Repeat until all the equations in a given coupled system are defined; then repeat until all the coupled systems are defined. (Sometimes, all variables are linearly coupled and only one coupled system is needed. When possible, it's best from a performance standpoint to break the problem into numerous independant sets of linearly coupled equations.); then repeat with mean equations, the only difference being the declaration `>>add_set_of_coupled_zero_equations <<` (Observe that in the Rayleigh-Benard example, mean velocity and mean temperature are linearly decoupled and defined as such.)
 
