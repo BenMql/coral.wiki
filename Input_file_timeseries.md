@@ -1,6 +1,6 @@
 
 ## Example
-Below is an example for the `coral.timeseries` file. Add or delete as many lines as necessary, so that to request all the volume- or horizontally-averaged diagnostics that you may need. Keep the syntax: lines start with `>>tag`, end with `<<`. Spaces surround `::` and `;;`. The keyword `Position=` is attached (no space). No empty line. The last line ``>>EOF<<` marks the end of the file.
+Below is an example for the `coral.timeseries` file. Add or delete as many lines as necessary, so that to request all the volume- or horizontally-averaged diagnostics that you may need. Keep the syntax: lines start with `>>kindOfInformation`, end with `<<`. Spaces surround `::` and `;;`. The keyword `Position=` is attached (no space). No empty line. The last line `>>EOF<<` marks the end of the file.
 
 
 ```
@@ -15,9 +15,9 @@ Below is an example for the `coral.timeseries` file. Add or delete as many lines
 
 ## Explanations
 
-This file contains a list of global quantities, computed as volumic or horizontal averages and exported at each timestep in a timeseries stored in the `Timeseries` directory. Variables that can be exported that way must have been declared as `linear_full_variable` or `quadratic_variable` in [coral.equations](./Input_file_equations)
+This file contains a list of fields in the physical space, computed as volumic or horizontal averages and exported at each timestep in a timeseries stored in the `Timeseries` directory. Variables that can be exported that way must have been declared as `linear_variable_full` or `quadratic_variable` in [coral.equations](./Input_file_equations)
 
-In case of horizontal averages, the prefix `Horizontal_avg` in used. The user must then define the position (on the Gauss Chebyshev grid) of the horizontal slice after the keyword `;; Position=` . Valid values range from 1 (top) to 3NZ/2 (bottom). (keep in mind that the Gauss grid is inverted)
+In case of horizontal averages, the `kindOfInformation` prefix is `Horizontal_avg`. The user must then define the position (on the Gauss Chebyshev grid) of the horizontal slice after the keyword `;; Position=` . Valid values range from 1 (top) to 3NZ/2 (bottom). (keep in mind that the Gauss grid is inverted)
 
 * * *
 * * * 
