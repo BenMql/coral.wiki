@@ -1,6 +1,6 @@
 ## Example
 
-Below is an example for the `coral.usrOutput` file. Add or delete as many lines as necessary, so that to request all the (horizontally-averaged) profiles, slices, and volumes that you may need. Keep the syntax: lines start with `>>tag`, end with `<<`. Spaces surround `::` and `;;`. The keyword `Period=` is attached (no space). No empty line. The last line ``>>EOF<<` marks the end of the file.
+Below is an example for the `coral.usrOutput` file. Add or delete as many lines as necessary, so that to request all the (horizontally-averaged) profiles, slices, and volumes that you may need. Keep the syntax: lines start with `>>kindOfInformation`, end with `<<`. Spaces surround `::` and `;;`. The keyword `Period=` is attached (no space). No empty line. The last line `>>EOF<<` marks the end of the file.
 
 ```
 >>Volume :: uu ;; Period= 10000 <<
@@ -12,7 +12,7 @@ Below is an example for the `coral.usrOutput` file. Add or delete as many lines 
 
 ## Explanations
 
-This file contains a list of slices, profiles, and volumes of variables, global quantities. Variables that can be exported that way must have been declared as `linear_full_variable` or `quadratic_variable` in [coral.equations](./Input_file_equations)
+This file contains a list of slices, profiles, and volumes of variables, global quantities. Variables that can be exported that way must have been declared as `linear_variable_full` or `quadratic_variable` in [coral.equations](./Input_file_equations)
 
 For both volumes, slices, and profiles, the period must be entered. As a rule of thumb, I export volumes relatively rarely (period is 10000 timesteps), slices a little more frequently (period 500 timesteps), and profiles even more frequently. 
 
