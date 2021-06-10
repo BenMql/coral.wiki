@@ -10,7 +10,7 @@ Equations can be input in the form of a text file, some example of which are fou
 
 Information should be entered in a given order, and it is recommended to use comment lines `>>====================<<`, which are ignored by the executable, to keep the file structured, clean, and legible by humans.
 
-All lines start with `>>kindOfInformation` and end with `<<`, where `kindOfInformation` is a tag that designates what information is provided in the current line, e.g. `Param`, or `new_equation`, or `add_rhs_linear`. We indicate thereafter how to enter equations in the correct order.
+All lines start with `>>kindOfInformation` and end with `<<`, where `kindOfInformation` is a tag that designates what information is provided in the current line, e.g. `Param`, or `new_equation`, or `add_rhs_linear`. We indicate thereafter how to enter equations in the correct order. The end of the file has to be marked by the `>>EOF<<` line.
 
 Information should be entered in the `coral.equations` file in the same order as it is presented here.
 
