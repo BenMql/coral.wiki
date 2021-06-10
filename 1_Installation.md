@@ -10,6 +10,7 @@ Before we compile (and run) Coral, we need:
 + the MKL library, obtained from Intel's website after a free registration. Installation is reasonably straightforward using the script they provide [e.g., there](https://software.intel.com/content/www/us/en/develop/tools/oneapi/base-toolkit/download.html)
 + on clusters, all the above is accessible via modules. 
 + the last requirement is the patched `2decomp&fft` library. This is the only dependency which needs manual installation on clusters. Fortunately, the installation is relatively straighforward [and detailled there,](./Decomp2d_installation)
++ the helpers routines---not necessary for compiling, nor running, yet useful for output processing and plotting---are written in `python3` (and often compatible with `python2`). 
 
 * * *
 ## First installation
