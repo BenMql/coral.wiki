@@ -23,7 +23,7 @@ A successful installation of the `2decomp` library may yield the output below. I
            NX,NY,NZ                   NX,NY,NZ              
              ===                        ===                 
              \                 n        \                 n 
-             /   [F(iz,iy,ix)]    __    /   [F(iz,iy,ix)]   
+             /   [F(iz,iy,ix)]    __    /   [G(iz,iy,ix)]   
              ===                        ===                 
            ix,iy,iz                   ix,iy,iz              
   E  = ______________________________________________________
