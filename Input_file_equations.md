@@ -104,7 +104,7 @@ where `linearVar1` and `linearVar2` (which can point to the same variable, btw) 
 
 The keep the condition number of matrices under control (and prevent any loss of accuracy as the number of Chebyshev polynomials increases), we use the quasi-inverse technique. (See, e.g. Zebib, J. Comput. Phys. (1984) or Greengard, SIAM J. Numer. Anal. (1991), or Julien and Watson, J. Comput. Phys. (2009)]. 
 
-The spirit of this approach is merely to eliminate all derivatives with respect to z by consecutive integrations with respect to z. More details (and TeX formulas!) are available [in the coral/doc/coral_input_0_quasiInverse.ipynb notebook](https://www.github.com/BenMql/coral/tree/master/doc/coral_input_0_quasiInverse.ipynb). The technique is applied to many different equations [in the coral/doc repository](https://www.github.com/BenMql/coral/tree/master/doc)
+The spirit of this approach is merely to eliminate all derivatives with respect to z by consecutive integrations with respect to z. More details (and TeX formulas!) are available [in the `${CORAL_ROOT}/doc/coral_input_0_quasiInverse.ipynb` notebook](https://www.github.com/BenMql/coral/tree/master/doc/coral_input_0_quasiInverse.ipynb). The technique is applied to many different equations [in the `${CORAL_ROOT}/doc` repository](https://www.github.com/BenMql/coral/tree/master/doc)
 
 Rewriting the equations with the quasi-inverse method is preliminary to entering them in coral.
 
