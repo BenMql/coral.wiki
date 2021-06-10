@@ -28,6 +28,8 @@ The script creates the directory for the run, together with suitable subdirector
 + [coral.timeseries](./Input_file_timeseries) contains a list of variables we want output as time series
 + [coral.usrOutput](./Input_file_usrOutput) contains a list of profiles, slices, and volumes of variables we want exported to the disk as the simulation marches forward.
 
+[Since this is our first run, now is a good time to test our `2decomp&fft` installation.](./Test_DFTs)
+
 Once all these files are properly set-up, we are ready to run.
 On a laptop/desktop machine, simply type the following command to run the codes on (e.g.) 6 cores.
 ```bash
