@@ -19,6 +19,16 @@ This file contains a list of fields in the physical space, computed as volumic o
 
 In case of horizontal averages, the `kindOfInformation` prefix is `Horizontal_avg`. The user must then define the position (on the Gauss Chebyshev grid) of the horizontal slice after the keyword `;; Position=` . Valid values range from 1 (top) to 3NZ/2 (bottom). (keep in mind that the Gauss grid is inverted)
 
+### Nota Bene: How to display properly the kinetic energy
+
+Coral displays some information at runtime for every time step. This information is formatted as follows: time step integer, elapsed wall clock time, time step size, and finally root-mean square of the velocity. Please note that the number after `U(rms)` will indeed correspond to the root mean square value of the velocity if the first three lines of the file `coral.timeseries` are either:
+```
+>>Volume_average :: uu <<
+>>Volume_average :: vv <<
+>>Volume_average :: ww <<
+```
+or possibly a permutation of those. 
+
 * * *
 * * * 
 [Back to home](./Home)
