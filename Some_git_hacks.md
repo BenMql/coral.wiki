@@ -1,0 +1,7 @@
+### How to download a tarball of the repository
+
+You may use the command 
+```
+wget https://github.com/User/repo/archive/v1.1.9.tar.gz
+```
+where `v1.1.9` refers to any tag. This is particularly useful when the cluster you use has limited access to the web (and no access to github). If this case, you can download a tarball on your desktop machine, and then `scp` the file to the cluster.
