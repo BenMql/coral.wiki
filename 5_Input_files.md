@@ -12,6 +12,8 @@ Over time, this section and the pages linked below will become more detailled. F
 + [coral.timeseries](./Input_file_timeseries) contains a list of variables we want output as time series
 + [coral.usrOutput](./Input_file_usrOutput) contains a list of profiles, slices, and volumes of variables we want exported to the disk as the simulation marches forward.
 
+To complement the configuration files, it is possible to pass [some flags](./Input_flags) to trigger some (seldom used) options of the code. 
+
 * * *
 * * * 
 Back to home](./Home)
