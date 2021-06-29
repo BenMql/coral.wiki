@@ -23,7 +23,7 @@ cd coral
 export CORAL_ROOT=${PWD}/
 ```
 
-Alternatively you may want to [download a tarball of a given version](./Some_git_hacks).
+Alternatively you may want to [download a tarball of a given version](./Some_hacks#git-how-to-download-a-tarball-of-the-repository).
  
 * * *
 ## Defining compilation options and variables
