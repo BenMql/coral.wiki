@@ -1,3 +1,14 @@
+### How to archive the geometry and domain decomposition files
+
+Coral generates one `geometry.core????` and one `domainDecmp.core????` file per process. Those files may represent a large number of files when running Coral on a large number of CPUs, which may hurt your file quota on some clusters. Below is a command that can be executed after the computations are done to `tar` most of the files, and keep only `geometry.core0000` and `domainDecmp.core0000` available for post-processing:
+
+```
+cd Geometry/ && cp domDecmp.core0000 bcp.domDecmp.core0000 && cp geometry.core0000 bcp.geometry.core0000 && tar -cvf domDecmp.tar domDecmp.* && tar -cvf geometry.tar geometry.* && rm domDecmp.core???? geometry.core???? && mv bcp.domDecmp.core0000 domDecmp.core0000 && mv bcp.geometry.core0000
+```
+
+
+* * *
+
 ### Git: How to download a tarball of the repository
 
 You may use the command 
