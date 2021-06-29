@@ -1,4 +1,4 @@
-### How to download a tarball of the repository
+### Git: How to download a tarball of the repository
 
 You may use the command 
 ```
