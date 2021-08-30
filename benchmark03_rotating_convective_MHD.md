@@ -20,7 +20,7 @@ The `coral.paramaters.in` file defines the numbers of alias-free modes to `(NX,N
 
 The output file `coral.timeseries` is set to record time series of volume averaged kinetic and magnetic energy. These time series will be dialed into the magnetic Reynolds number and the Elsasser number. 
 
-A posteriori, you can compute the Nusselt number using `compute_Elsasser_Rm.py`. Time series of kinetic and magnetic energy are displayed below. For comparison, the mean value (blue dashed line) and the standard deviation (blue-shaded area) reported in CBG20 are superimposed to the time series obtained with Coral: 
+A posteriori, you can compute the Nusselt number using `compute_Elsasser_Rm.py`. Time series of kinetic and magnetic energy are displayed below. For reference, CBG report `Rm = 131 ± 20` and `Elsasser = 0.20 ± 0.04` in the saturated phase for kinetic and magnetic energy, respectively (see their table 1). For comparison, these mean values (blue dashed line) and the standard deviations (blue-shaded area) are superimposed to the time series obtained with Coral: 
 
 ![magnetic reynolds number](http://www.normalesup.org/~benmiquel/pictures/benchmark_03/bchmrk03_reynolds_number.png)
 ![Elsasser number](http://www.normalesup.org/~benmiquel/pictures/benchmark_03/bchmrk03_elsasser_number.png)
