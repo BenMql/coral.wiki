@@ -1,1 +1,1 @@
-[# Home](https://github.com/benmql/coral/wiki/Home.md)
+[# Home](https://github.com/benmql/coral/wiki/Home)
