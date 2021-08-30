@@ -1,3 +1,5 @@
+We provide here an overview of the python routines that display time series and process volumes and slices exported by the solver. After trying these few routines on the exemple below, the reader is advised to test his ability to reproduce the three benchmarks ([1](./benchmark01_rayleigh_benard), [2](./benchmark02_RRBC_julien_JFM96), [3](./benchmark03_rotating_convective_MHD)). Not only does this hands-on exercise will help him become much more familiar to the routines; it will also validate the installation of Coral against three known cases. NB: benchmark3 is perhaps a little computationally intensive for mere workstations. 
+    
 # Time series
 
 * * *
