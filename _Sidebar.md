@@ -1,4 +1,4 @@
-+ [Home](https://github.com/benmql/coral/wiki/Home)
++ [Home](./Home)
 + Tutorials
   + [Installation](./1_Installation)
   + [First Run](./2_First_run)
@@ -11,3 +11,4 @@
   + [Rayleigh-Bénard](./benchmark01_rayleigh_benard)
   + [Rotating Rayleigh-Bénard](./benchmark02_RRBC_julien_JFM96)
   + [Rotating convective dynamo](./benchmark03_rotating_convective_MHD)
++ [Versions](./versions)
