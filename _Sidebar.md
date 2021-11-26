@@ -8,6 +8,7 @@
 + Reference
   + [Input files--Overview](./5_Input_files)
   + [Common issues](./6_Common_issues)
+  + [Grids: inner vs endpoints](./7_Chebyshev_grids)
 + Benchmarks and examples
   + [Rayleigh-Bénard](./benchmark01_rayleigh_benard)
   + [Rotating Rayleigh-Bénard](./benchmark02_RRBC_julien_JFM96)
