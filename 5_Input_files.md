@@ -16,4 +16,4 @@ To complement the configuration files, it is possible to pass [some flags](./Inp
 
 * * *
 * * * 
-Back to home](./Home)
+[Back to home](./Home)
