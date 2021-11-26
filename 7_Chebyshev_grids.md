@@ -14,7 +14,7 @@ In particular, notice that:
 + the grid consist of inner points only: `i=1` is slightly below the top and `i=NG` is slightly above the bottom. In particular, there are no endpoints, where boundary conditions are applied.
 In case of Dirichlet boundary conditions, the last bullet provides the clear advantage of not computing the fields where we know in advance that they cancel. Hence we do not waste grid-points where the are not needed because boundary conditions are enforced. 
 For Neumann boundary conditions, this grid does not allow to export the values of the field along the bounding surfaces
-
+* * *
 ## The Gauss--Lobatto grid, or "end points" grid
 
 Coral can be run in this mode with the `--grid-with-endpoints` flag, or alternatively the `--gauss-lobatto-grid` flag. When the user requests `NC` Chebyshev polynomials along z as parameter `#03` in the `coral.parameters.in` file, alias-free fields are obtained on a grid with `NG = 3 NC / 2 + 1` points. For better performance, `NC` should be choosen with small prime factors decomposition (2,3,5, or 7, to stay clear from trouble). For a computational domain centered around `zCenter` and with a gap `zGap` (parameters `#08` and `#07`, respectively), the `i`-th point of the grid has altitude:
@@ -33,4 +33,11 @@ For instance, if benchmark 01 is run with `NC=24` Chebyshev polynomials, the mea
 >>Horizontal_avg :: vFull ;; Position= 1 <<
 >>Horizontal_avg :: vFull ;; Position= 37 <<
 ``` 
+* * *
+### Remarks
 
+The CheckPoints obtained with one grid cannot be used for restarting a run with the other grid. However, they can be interpolated, either naively or by using DCT-based methods. 
+
+For reference, transforms between physical and spectral space use [`DCT-II` and `DCT-III`](http://fftw.org/fftw3_doc/1d-Real_002deven-DFTs-_0028DCTs_0029.html#g_t1d-Real_002deven-DFTs-_0028DCTs_0029) for the inner, Gauss-Chebyshev grid.
+
+For the Gauss-Lobatto (endpoints) grid, the [`DCT-I`](http://fftw.org/fftw3_doc/1d-Real_002deven-DFTs-_0028DCTs_0029.html#g_t1d-Real_002deven-DFTs-_0028DCTs_0029) is used for both forward and backward transforms. 
