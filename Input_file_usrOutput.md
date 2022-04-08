@@ -10,13 +10,26 @@ Below is an example for the `coral.usrOutput` file. Add or delete as many lines 
 >>EOF<<
 ```
 
-## Explanations
+## Reference
 
 This file contains a list of slices, profiles, and volumes of variables, global quantities. Variables that can be exported that way must have been declared as `linear_variable_full` or `quadratic_variable` in [coral.equations](./Input_file_equations)
 
-For both volumes, slices, and profiles, the period must be entered. As a rule of thumb, I export volumes relatively rarely (period is 10000 timesteps), slices a little more frequently (period 500 timesteps), and profiles even more frequently. 
+For each object to be exported (i.e. each line in `coral.usrOutput`), the prefix must be one of:
 
-Profiles are implicitly along z, and horizontally averaged (which is why no additional information is necessary).
+```
+>>Volume ::
+>>ZSlice ::
+>>YSlice ::
+>>XSlice ::
+>>ZSummed::
+>>Profile::
+```
+
+For all these objects, the period must be entered. To save memory, Volume may be exported less frequently than slices. (My personal choice is a period about 10000 timesteps for volumes, versus 1000 timesteps for slices.)
+
+`>>Profiles` are implicitly along z, and horizontally averaged (which is why no additional information is necessary).
+
+`>>ZSummed` corresponds to a vertically summed slice of a quantity (as a function of the horizontal coordinates).
 
 For slices, the position along the orthogonal direction must be entered. Valid values are in the range 1, 3N/2. If the orthogonal direction is the Z direction (`>>ZSlice`), then the position corresponds to the index on the Gauss-Chebyshev grid. (Which we remind the reader, is inverted: 1 is top, 3Nz/2 is bottom.) Vertical slices `>>XSlice` and `>>YSlice` are also available.
 
