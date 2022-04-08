@@ -31,8 +31,7 @@ For all these objects, a `Period` must be entered. To save memory, Volume may be
 
 `>>ZSummed` corresponds to a vertically summed slice of a quantity (as a function of the horizontal coordinates).
 
-For slices, a `Position` along the orthogonal direction must be entered. Valid values are in the range 1, 3N/2. If the orthogonal direction is the Z direction (`>>ZSlice`), then the position corresponds to the index on the Gauss-Chebyshev grid. (Which we remind the reader, is inverted: 1 is top, 3Nz/2 is bottom.) Vertical slices `>>XSlice` and `>>YSlice` are also available.
-
+For slices, a `Position` along the orthogonal direction must be entered. This parameter is an integer that labels the gridpoint where we slice the data. Valid values are in the range `1:3N/2`. For vertical slices orthogonal to `X` or `Y` (`>>XSlice` and `>>YSlice`) the corresponding grid is the equispaced, Fourier collocation grid. For horizontal slices (`>>ZSlice`), the position corresponds to the index on the [Gauss collocation grid](./7_Chebyshev_grids). (Which we remind the reader, is inverted: 1 is top, 3Nz/2 is bottom.) 
 * * *
 * * * 
 [Back to home](./Home)
