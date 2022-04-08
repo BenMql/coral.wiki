@@ -25,13 +25,13 @@ For each object to be exported (i.e. each line in `coral.usrOutput`), the prefix
 >>Profile::
 ```
 
-For all these objects, the period must be entered. To save memory, Volume may be exported less frequently than slices. (My personal choice is a period about 10000 timesteps for volumes, versus 1000 timesteps for slices.)
+For all these objects, a `Period` must be entered. To save memory, Volume may be exported less frequently than slices. (My personal choice is a period about 10000 timesteps for volumes, versus 1000 timesteps for slices.)
 
 `>>Profiles` are implicitly along z, and horizontally averaged (which is why no additional information is necessary).
 
 `>>ZSummed` corresponds to a vertically summed slice of a quantity (as a function of the horizontal coordinates).
 
-For slices, the position along the orthogonal direction must be entered. Valid values are in the range 1, 3N/2. If the orthogonal direction is the Z direction (`>>ZSlice`), then the position corresponds to the index on the Gauss-Chebyshev grid. (Which we remind the reader, is inverted: 1 is top, 3Nz/2 is bottom.) Vertical slices `>>XSlice` and `>>YSlice` are also available.
+For slices, a `Position` along the orthogonal direction must be entered. Valid values are in the range 1, 3N/2. If the orthogonal direction is the Z direction (`>>ZSlice`), then the position corresponds to the index on the Gauss-Chebyshev grid. (Which we remind the reader, is inverted: 1 is top, 3Nz/2 is bottom.) Vertical slices `>>XSlice` and `>>YSlice` are also available.
 
 * * *
 * * * 
