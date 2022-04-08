@@ -21,7 +21,7 @@ For each object to be exported (i.e. each line in `coral.usrOutput`), the prefix
 >>ZSlice ::
 >>YSlice ::
 >>XSlice ::
->>ZSummed::
+>>Zsummed::
 >>Profile::
 ```
 
