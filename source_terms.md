@@ -4,10 +4,9 @@
 
 Source terms are user-defined functions of z.
 
-As many source terms as necessary can be defined in `coral/src/layer_pencils/LP_user_sources_definitions.f90`. After modification of this file, the executable needs to be recompiled.
+As many source terms as necessary can be defined in `coral/src/layer_pencils/LP_user_sources_definitions.f90`. After modification of this file, the executable needs to be recompiled. Below is an example for this file:
 
 ```f90
-
    ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
    ! USER INPUT : HOW MANY SOURCES DO WE NEED?
    ! -----------------------------------------
@@ -43,6 +42,11 @@ In the example above, we defined three functions: an exponential decay from the 
 
 Note that the definitions of `source01` and `source03` include a numerical parameter each. This means that, at runtime, if `source01` or `source03` are present in the `coral.equations` files, the code also expects to find the value of the related parameter. The parameter names, here `HovEll` and `shearL`, can be any string of 6 letters. It is recommended to use meaningful strings to keep the `coral.equations` file legible. 
 
+While editing this file, keep in mind the following check-list:
++ `self%numberOf_sources` must be set to the number of definition provided in the rest of the file
++ For each source, `sourceDef` may be edited. Each definition must follow modern fortran syntax. Double precision floats are suffixed with `_dp`. `z` is the collocation grid. Common mathematical functions (`exp`, `cos`, `sin`, `tan`, `tanh`, `sqrt`, etc.) are available.
+
+ 
 ### Runtime syntax, in `coral.equations`
 
 If you call sources which have numerical parameters, you need to define their numerical value between the last `>>Param` and the first `>>linear_variable_kxky`, e.g. :
