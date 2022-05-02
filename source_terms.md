@@ -4,7 +4,7 @@ Source terms are user-defined functions of z.
 
 As many source terms as necessary can be defined in `coral/src/layer_pencils/LP_user_sources_definitions.f90`. After modification of this file, the executable needs to be recompiled.
 
-```fortran
+```f90
 
    ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
    ! USER INPUT : HOW MANY SOURCES DO WE NEED?
