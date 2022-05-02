@@ -45,6 +45,7 @@ Note that the definitions of `source01` and `source03` include a numerical param
 While editing this file, keep in mind the following check-list:
 + `self%numberOf_sources` must be set to the number of definition provided in the rest of the file
 + For each source, `sourceDef` may be edited. Each definition must follow modern fortran syntax. Double precision floats are suffixed with `_dp`. `z` is the collocation grid. Common mathematical functions (`exp`, `cos`, `sin`, `tan`, `tanh`, `sqrt`, etc.) are available.
++ A parameter named `paramN` can be included using `self%sourceParams('paramN')`
 + Below each `sourceDef`, one must `call self%add_source` with the integer argument `sourceIndex` being incremented for each source.
 + After edition, check that the last `sourceIndex` at the bottom of the file must match `self%numberOf_sources` at the top. 
 
