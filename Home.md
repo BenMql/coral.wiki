@@ -28,4 +28,7 @@ The current version is v1.2.2 ([History](./versions).)
 + [Rotating Rayleigh-Bénard](./benchmark02_RRBC_julien_JFM96)
 + [Rotating convective dynamo](./benchmark03_rotating_convective_MHD)
 
+### Citation
++ Please [cite](./citation) Coral if you use it for your research project
+
 ![coral.jpg](http://www.normalesup.org/~benmiquel/misc/coral.jpg)
