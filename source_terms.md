@@ -59,15 +59,65 @@ If you call sources which have numerical parameters, you need to define their nu
 ```
 This value has to be positive. If needed, a minus sign can be added in the definition of the source, or when calling the source, as we discuss now.
 
-Sources can then be added to the right hand side of an equation with the prefix `>>add_rhs_source`. For instance, one may impose a stationary temperature profile: 
+Sources can then be added to the right hand side of an equation with the prefix `>>add_rhs_source`. One can integrate them, or multiply them by parameters, e.g.:
+```
+>>Param :: heatFlux = 1.d9 <<
+>>================================<<
+>>sourceParam :: HovEll := 0.2d0 <<
+>>================================<<
+>>add_rhs_source :: + Iz.Iz.heatFlux.source01 <<
+``` 
+When using a source alone (without integration, nor numerical prefactor), [this bug](https://github.com/BenMql/coral/issues/27) forces the user to define a parameter equal to one:
 
 ```
->>===================================<<
+>>Param :: one = 1.d0 <<
+>>================================<<
+>>sourceParam :: shearL := 0.125d0 <<
+>>================================<<
+>>add_rhs_source :: + one.source03 <<
+``` 
+
+### Practical example: constant temperature profile
+
+Below we show how to modify [benchmark01](https://github.com/BenMql/coral/tree/master/etc/benchmarks/01_Rayleigh_Benard_stressFree) so that to enforce a stationary mean flow along `x`, in absence of rotation (`iEkman := 0.d0`). 
+```
+>>Param :: Prandtl := 1.d0 <<
+>>Param :: Rayleigh := 2.81d5 <<   
+>>Param :: iEkman := 0.d0 <<     
+>>Param :: meanFlowAmp := 1.0d0 <<
+>>====================================<<
+>>sourceParam :: shearL := 0.125d0 <<
+>>====================================<<
+>>linear_variable_kxky :: u <<
+[...] 
+>>====================================<<
 >>add_set_of_coupled_zero_equations <<
->>linearly_coupled_var :: tMean <<
+>>linearly_coupled_var :: uMean <<
 >>add_BC_for_this_var :: 0 <<
 >>new_equation :: 0 <<
->>add_rhs_linear :: + tMean <<
->>add_rhs_source :: - one.source03 <<
->>===================================<<
+>>add_rhs_linear :: - uMean <<
+>>add_rhs_source :: + one.source03 <<
+>>====================================<<
+>>add_set_of_coupled_zero_equations <<
+>>linearly_coupled_var :: vMean <<
+>>add_BC_for_this_var :: 20 <<
+>>new_equation :: 2 <<
+>>add_d/dt_term  :: + Iz.Iz.vMean <<
+>>add_rhs_linear :: + Prandtl.vMean <<
+>>add_rhs_NL     :: - Iz.vw <<
+>>====================================<<
+[...]
+>>EOF<<
+```
+
+Explanations: in absence of rotation, the mean horizontal flows `uMean` and `vMean` are no longer coupled. Since `uMean` is imposed by the definition of `source03`, we no longer need boundary conditions:
+```>>add_BC_for_this_var :: 0 <<``` 
+Furthermore, `uMean` obey an equation which has no derivatives in z:
+```
+>>new_equation :: 0 <<
+```
+Finally, we enforce `uMean = source03` with the diagnostic equation:
+```
+>>add_rhs_linear :: - uMean <<
+>>add_rhs_source :: + one.source03 <<
 ```
