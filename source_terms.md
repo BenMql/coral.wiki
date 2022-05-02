@@ -1,5 +1,7 @@
 ## Source terms and body forces
 
+### Hard-coded definitions
+
 Source terms are user-defined functions of z.
 
 As many source terms as necessary can be defined in `coral/src/layer_pencils/LP_user_sources_definitions.f90`. After modification of this file, the executable needs to be recompiled.
@@ -9,7 +11,7 @@ As many source terms as necessary can be defined in `coral/src/layer_pencils/LP_
    ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
    ! USER INPUT : HOW MANY SOURCES DO WE NEED?
    ! -----------------------------------------
-   self%numberOf_sources = 5
+   self%numberOf_sources = 3
    ! -----------------------------------------
    ! /////////////////////////////////////////
    
@@ -18,31 +20,35 @@ As many source terms as necessary can be defined in `coral/src/layer_pencils/LP_
    ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
    ! USER INPUT : SOURCES DEFINITIONS            
    ! -----------------------------------------
-   ! Heating localised at the bottom 
+   ! source term exponentially decaying from the bottom 
    ! -----------------------------------------
    sourceDef = self%sourceParams('HovEll') * exp(-z * self%sourceParams('HovEll') ) / &
-                (1._dp - exp(-self%sourceParams('HovEll') ) ) - 1._dp
+                (1._dp - exp(-self%sourceParams('HovEll') ) )
    call self%add_source( definition = sourceDef,&
                          sourceIndex = 1)   ! this corresponds to source01
    ! -----------------------------------------
-   ! Homogeneous cooling (more concise...)
+   ! uniform sink
    ! -----------------------------------------
    sourceDef = -1._dp 
    call self%add_source( definition = sourceDef,&
                          sourceIndex = 2)   ! this corresponds to source02
    ! -----------------------------------------
-   ! shear localised at the top U(z)
+   ! hyperbolic tangent source (e.g., some shear)
    ! -----------------------------------------
-   sourceDef = exp(-(1._dp-z) / self%sourceParams('shearL'))
-   !sourceDef = z
+   sourceDef = tanh((0.5_dp-z) / self%sourceParams('shearL'))
    call self%add_source( definition = sourceDef,&
                          sourceIndex = 3)   ! this corresponds to source03
 ```
+In the example above, we defined three functions: an exponential decay from the bottom (normalized to one on `z=[0,1]`); a constant sink term; a hyperbolic tangent profile. After compilation, they can be included in `coral.equations` as `source01`, `source02`, and `source03`, respectively. 
 
+Note that the definitions of `source01` and `source03` include a numerical parameter each. This means that, at runtime, if `source01` or `source03` are present in the `coral.equations` files, the code also expects to find the value of the related parameter. The parameter names, here `HovEll` and `shearL`, can be any string of 6 letters. It is recommended to use meaningful strings to keep the `coral.equations` file legible. 
 
+### At runtime 
+
+If you call sources which have numerical parameters, you need to define their numerical value between the last `>>Param` and the first `>>linear_variable_kxky`, e.g. :
 ```
->>add_rhs_source :: + Iz.Iz.source01 <<
+>>sourceParam :: HovEll := 0.2d0 <<
+>>sourceParam :: shearL := 0.125d0 <<
 ```
-The user can modify `coral/src/layer_pencils/LP_user_sources_definitions.f90` to include more sources forms. 
+This value has to be positive. If needed, a minus sign can be added in the definition of the source, or when calling the source, as we discuss now.
 
-Repeat until all the equations in a given coupled system are defined; then repeat until all the coupled systems are defined. (Sometimes, all variables are linearly coupled and only one coupled system is needed. When possible, it's best from a performance standpoint to break the problem into numerous independant sets of linearly coupled equations.); then repeat with mean equations, the only difference being the declaration `>>add_set_of_coupled_zero_equations <<` (Observe that in the Rayleigh-Benard example, mean velocity and mean temperature are linearly decoupled and defined as such.)
