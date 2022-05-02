@@ -2,7 +2,8 @@
 
 ### Hard-coded definitions
 
-Source terms are user-defined functions of z.
+Source terms are user-defined functions of z. 
+From a practical viewpoint, they can either represent some volumic forces, or they can be used to impose profiles (velocity, temperature, etc.).
 
 As many source terms as necessary can be defined in `coral/src/layer_pencils/LP_user_sources_definitions.f90`. After modification of this file, the executable needs to be recompiled. Below is an example for this file:
 
