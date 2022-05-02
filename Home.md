@@ -1,6 +1,6 @@
 ![baniere.png](http://www.normalesup.org/~benmiquel/misc/baniere.png)
 
-# Coral v1.1, Reference Manual
+# Coral v1.2, Reference Manual
 
 
 Coral is a spectral PDEs solver for the plane-layer geometry, written in modern Fortran and highly scalable. User-defined differential equations are entered as mere text files. Owing to its scalability, Coral is suitable for studies of widely different complexity: from quick exploratory, prototyping studies on laptops and desktop computers at moderate resolution (say 96 cubed), to demanding cutting-edge analysis of turbulent flows on HPC architectures using large grids (say 2304 cubed and larger). The user-friendly interface makes Coral accessible to both seasoned scientists and students.
@@ -8,7 +8,7 @@ Coral is a spectral PDEs solver for the plane-layer geometry, written in modern 
 
 The name comes from the initial motivation, which was **Co**nvection in **Ra**pidly rotating **L**ayers (even though the code has now a much more general scope).
 
-The current version is v1.1.10 ([History](./versions).)
+The current version is v1.2.2 ([History](./versions).)
 
 ## Content
 
