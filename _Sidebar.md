@@ -14,3 +14,4 @@
   + [Rotating Rayleigh-Bénard](./benchmark02_RRBC_julien_JFM96)
   + [Rotating convective dynamo](./benchmark03_rotating_convective_MHD)
 + [Versions](./versions)
++ [Citation](./citation)
