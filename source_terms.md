@@ -52,3 +52,15 @@ If you call sources which have numerical parameters, you need to define their nu
 ```
 This value has to be positive. If needed, a minus sign can be added in the definition of the source, or when calling the source, as we discuss now.
 
+Sources can then be added to the right hand side of an equation with the prefix `>>add_rhs_source`. For instance, one may impose a stationary temperature profile: 
+
+```
+>>===================================<<
+>>add_set_of_coupled_zero_equations <<
+>>linearly_coupled_var :: tMean <<
+>>add_BC_for_this_var :: 0 <<
+>>new_equation :: 0 <<
+>>add_rhs_linear :: + tMean <<
+>>add_rhs_source :: - one.source03 <<
+>>===================================<<
+```
