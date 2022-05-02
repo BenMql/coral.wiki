@@ -43,7 +43,7 @@ In the example above, we defined three functions: an exponential decay from the 
 
 Note that the definitions of `source01` and `source03` include a numerical parameter each. This means that, at runtime, if `source01` or `source03` are present in the `coral.equations` files, the code also expects to find the value of the related parameter. The parameter names, here `HovEll` and `shearL`, can be any string of 6 letters. It is recommended to use meaningful strings to keep the `coral.equations` file legible. 
 
-### At runtime 
+### Runtime syntax, in `coral.equations`
 
 If you call sources which have numerical parameters, you need to define their numerical value between the last `>>Param` and the first `>>linear_variable_kxky`, e.g. :
 ```
