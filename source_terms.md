@@ -78,14 +78,14 @@ When using a source alone (without integration, nor numerical prefactor), [this 
 >>add_rhs_source :: + one.source03 <<
 ``` 
 
-### Practical example: constant temperature profile
+### Practical example: imposed shear profile
 
 Below we show how to modify [benchmark01](https://github.com/BenMql/coral/tree/master/etc/benchmarks/01_Rayleigh_Benard_stressFree) so that to enforce a stationary mean flow along `x`, in absence of rotation (`iEkman := 0.d0`). 
 ```
 >>Param :: Prandtl := 1.d0 <<
 >>Param :: Rayleigh := 2.81d5 <<   
 >>Param :: iEkman := 0.d0 <<     
->>Param :: meanFlowAmp := 1.0d0 <<
+>>Param :: meanFlowAmp := 20.d0 <<
 >>====================================<<
 >>sourceParam :: shearL := 0.125d0 <<
 >>====================================<<
@@ -97,7 +97,7 @@ Below we show how to modify [benchmark01](https://github.com/BenMql/coral/tree/m
 >>add_BC_for_this_var :: 0 <<
 >>new_equation :: 0 <<
 >>add_rhs_linear :: - uMean <<
->>add_rhs_source :: + one.source03 <<
+>>add_rhs_source :: + meanFlowAmp.source03 <<
 >>====================================<<
 >>add_set_of_coupled_zero_equations <<
 >>linearly_coupled_var :: vMean <<
@@ -121,4 +121,26 @@ Finally, we enforce `uMean = source03` with the diagnostic equation:
 ```
 >>add_rhs_linear :: - uMean <<
 >>add_rhs_source :: + one.source03 <<
+```
+
+### Another example: imposed temperature profile
+
+Similarly, one may impose a stationary temperature profile in rotating convection (see benchmark02):
+```
+>>Param :: Prandtl := 1.d0 <<
+>>Param :: Rayleigh := 2.81d5 <<   
+>>Param :: iEkman := 1.d3 <<     
+>>Param :: one := 1.0d0 <<
+>>====================================<<
+>>sourceParam :: shearL := 0.125d0 <<
+>>====================================<<
+[...] 
+>>====================================<<
+>>add_set_of_coupled_zero_equations <<
+>>linearly_coupled_var :: tMean <<
+>>add_BC_for_this_var :: 0 <<
+>>new_equation :: 0 <<
+>>add_rhs_linear :: - tMean <<
+>>add_rhs_NL     :: + one.source03 <<
+>>====================================<<
 ```
