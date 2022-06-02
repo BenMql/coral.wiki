@@ -8,7 +8,7 @@ Coral is a spectral PDEs solver for the plane-layer geometry, written in modern 
 
 The name comes from the initial motivation, which was **Co**nvection in **Ra**pidly rotating **L**ayers (even though the code has now a much more general scope).
 
-The current version is v1.3.0 ([History](./versions).)
+The current version is v1.3.1 ([History](./versions).)
 
 ## Content
 
