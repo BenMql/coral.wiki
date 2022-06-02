@@ -6,7 +6,7 @@ By contrast with Coral "legacy", "modern" versions of Coral (starting at v1.0.0)
 
 
 ## Coral v1.3
-### Latest version: v1.3.0
+### Latest version: v1.3.1
 A 1D ("slabs") domain decomposition is now available. When the problem fits in the memory (i.e. for resolutions that not too large), this implementation is faster than the 2D ("pencils") domain decomposition. The exact size limit would depend on the machine. As an indication, it is possible to use up to 384**3 alias-free modes on the Occigen and Irene computing clusters.   
 
 
