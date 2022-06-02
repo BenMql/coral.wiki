@@ -49,3 +49,11 @@ make clean pencils
 ```
 This will create the executable `S{CORAL_ROOT}/build/coral_LP.exe`
 [Forgetting to source `set_env_myMachine.sh` before compilation or execution is a frequent source of errors](./Word_of_caution_env_script)
+
+Alternatively (or additionally), you may compile the version of the code that relies on a 1D domain decomposition:
+```bash
+cd ${CORAL_ROOT}
+source ./set_env_myMachine.sh
+make clean slabs
+```
+This will create the executable `S{CORAL_ROOT}/build/coral_SL.exe`
