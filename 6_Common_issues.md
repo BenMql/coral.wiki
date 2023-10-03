@@ -6,7 +6,7 @@ Just like medication always has a long list of unlikely scary side-effects, we p
 + [Be sure to use fftw3, and not Intel's fft](./Word_of_caution_fftw)
 + [Use OpenMPI if you can](./Word_of_caution_MPI_implementation)
 + [Source the environment defining script for library path definition](./Word_of_caution_env_script)
-
++ [Number of processes](./Word_of_caution_number_of_processes)
 
 
 * * *
