@@ -98,6 +98,11 @@ where `linearVar1` and `linearVar2` (which can point to the same variable, btw) 
 >>quadratic_variable :: uu := uFull.uFull <<
 >>quadratic_variable :: vw := vFull.wFull <<
 ```
+It is also possible to define filtered quadratic variables, from which the vertical average at every position `(x,y)` has been substracted
+```
+zFiltered_quadratic_variable :: uw := uFull.wFull <<
+```
+
 * * *
 ## Interlude: The quasi-Inverse technique
 * * *
