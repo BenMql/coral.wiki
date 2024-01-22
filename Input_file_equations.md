@@ -100,7 +100,7 @@ where `linearVar1` and `linearVar2` (which can point to the same variable, btw) 
 ```
 It is also possible to define filtered quadratic variables, from which the vertical average at every position `(x,y)` has been substracted
 ```
-zFiltered_quadratic_variable :: uw := uFull.wFull <<
+>>zFiltered_quadratic_variable :: uw := uFull.wFull <<
 ```
 
 * * *
