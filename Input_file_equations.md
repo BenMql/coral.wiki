@@ -6,13 +6,27 @@
 
 Equations can be input in the form of a text file, some example of which are found in `${CORAL_ROOT}/etc/coral_equations_examples/` (among them, `coral.equations.RBC_primitiveVars_Vanilla` implements rotating Rayleigh-Bénard convection, in the primitive variables formulations). Here we offer a reference for the structure of these files. The reader is advised to consult tutorials available in the form of jupyter notebooks [in the `${CORAL_ROOT}/doc` repository](https://www.github.com/BenMql/coral/tree/master/doc). More tutorials will be added with time. Alternatively, benchmarks in both this wiki and the [in the `${CORAL_ROOT}/etc/benchmarks` repository](https://www.github.com/BenMql/coral/tree/master/etc/benchmarks) provide starting points for flows under the influence of buoyancy, rotation, and magnetic fields.
 
+* * * 
+## Checking the file
+* * * 
+
+The file that represents the equations will be read by C routines, and then interpreted by the Fortran program. For this reason, the syntax (described below) is rigid, and relatively unforgiving: a mere missing (or extra!) space will cause the code to crash. When running on a supercomputer, it can be frustrated to have a job spend hours in the queue, only to discover that it crashed because of a typo. For this reason, it is possible to check the equations: first compile a light executable using `make clean checks`, which produces `${CORAL_HOME}/build/coral.checks.x`. You should then copy this executable to the directory containing your run, and execute it in the prompt of a login node: `./coral.checks.x`. If `coral.equations` is inconsistent, an error message will appear. Otherwise, if the file is correct, the execution ends with:
+```
+...
+ =================================================================
+  * * * THE EQUATION FILE WAS SUCCESSFULLY READ AND INTERPRETED !! * * *
+```
+
+
+* * * 
 ## Syntax
+* * * 
 
 Information should be entered in a given order, and it is recommended to use comment lines `>>====================<<`, which are ignored by the executable, to keep the file structured, clean, and legible by humans.
 
 All lines start with `>>kindOfInformation` and end with `<<`, where `kindOfInformation` is a tag that designates what information is provided in the current line, e.g. `Param`, or `new_equation`, or `add_rhs_linear`. We indicate thereafter how to enter equations in the correct order. The end of the file has to be marked by the `>>EOF<<` line.
 
-Information should be entered in the `coral.equations` file in the same order as it is presented here.
+Information should be entered in the `coral.equations` file in the same order as it is presented here. 
 
 * * * 
 ## Parameters
