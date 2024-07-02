@@ -22,10 +22,15 @@ For Neumann boundary conditions, this grid does not allow to export the values o
 * * *
 ## The Gauss--Lobatto grid, or "end points" grid
 
-Coral can be run in this mode with the `--grid-with-endpoints` flag, or alternatively the `--gauss-lobatto-grid` flag. When the user requests `NC` Chebyshev polynomials along z as parameter `#03` in the `coral.parameters.in` file, alias-free fields are obtained on a grid with `NG = 3 NC / 2 + 1` points. For better performance, `NC` should be choosen with small prime factors decomposition (2,3,5, or 7, to stay clear from trouble). For a computational domain centered around `zCenter` and with a gap `zGap` (parameters `#08` and `#07`, respectively), the `i`-th point of the grid has altitude:
+Coral can be run in this mode with the `--grid-with-endpoints` flag, or alternatively the `--gauss-lobatto-grid` flag. When the user requests `NC` Chebyshev polynomials along z as parameter `#03` in the `coral.parameters.in` file, alias-free fields are obtained on a grid with `NG = 3 NC / 2 + 1` points. For better performance, `NC` should be choosen with small prime factors decomposition (2,3,5, or 7, to stay clear from trouble). For a computational domain centered around `zCenter` and with a gap `zGap` (parameters `#08` and `#07`, respectively), the `i`-th point of the grid has altitude, using 1-based indexing:
 ```
 z_i = zCenter + zGap/2 * cos( [i-1]*pi /[NG-1] )    for i = 1..NG
 ```
+A possible Python (0-based indexing) is:
+```python
+zGaussLobatto = zCenter + zGap/2. * np.cos( (np.arange(NG))*np.pi / (NG-1.))
+```
+
 In particular, notice that:
 + the grid is not equispaced, and inverted
 + the grid has the end points: `i=1` and `i=NG` correspond to the top and the bottom of the interval, respectively.
