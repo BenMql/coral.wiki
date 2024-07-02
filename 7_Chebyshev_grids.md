@@ -26,7 +26,7 @@ Coral can be run in this mode with the `--grid-with-endpoints` flag, or alternat
 ```
 z_i = zCenter + zGap/2 * cos( [i-1]*pi /[NG-1] )    for i = 1..NG
 ```
-A possible Python (0-based indexing) is:
+A possible Python (0-based indexing) definition is:
 ```python
 zGaussLobatto = zCenter + zGap/2. * np.cos( (np.arange(NG))*np.pi / (NG-1.))
 ```
