@@ -8,6 +8,12 @@ This is Coral's default mode. When the user requests `NC` Chebyshev polynomials 
 ```
 z_i = zCenter + zGap/2 * cos( [2*i-1]*pi /[2 NG] )    for i = 1..NG
 ```
+We offer below a definition in Python:
+```python
+import numpy as np
+zGaussChebyshev = zCenter + zGap/2. * np.cos( (2.*np.arange(NG)+1)*np.pi / (2.*NG) )
+```
+
 In particular, notice that:
 + the grid is not equispaced
 + the grid in inverted: `i=1` is the highest point, `i=NG` is the lowest point
