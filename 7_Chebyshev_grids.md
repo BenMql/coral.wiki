@@ -4,13 +4,12 @@ For setting properly the output of the code, but also when postprocessing data, 
 * * *
 ## The Gauss--Chebyshev grid, or "inner points" grid
 
-This is Coral's default mode. When the user requests `NC` Chebyshev polynomials along z as parameter `#03` in the `coral.parameters.in` file, (linear and quadratic) fields are computed on a grid composed of `NG = 3 NC / 2` points. (The reason is to avoid modes aliasing around Nyquist frequency [see e.g. Boyd's book on spectral methods].) For a computational domain centered around `zCenter` and with a gap `zGap` (parameters `#08` and `#07`, respectively), the `i`-th point of the grid has altitude:
+This is Coral's default mode. When the user requests `NC` Chebyshev polynomials along z as parameter `#03` in the `coral.parameters.in` file, (linear and quadratic) fields are computed on a grid composed of `NG = 3 NC / 2` points. (The reason is to avoid modes aliasing around Nyquist frequency [see e.g. Boyd's book on spectral methods].) For a computational domain centered around `zCenter` and with a gap `zGap` (parameters `#08` and `#07`, respectively), the `i`-th point of the grid (starting at `i=1`, in Fortran spirit) has altitude:
 ```
 z_i = zCenter + zGap/2 * cos( [2*i-1]*pi /[2 NG] )    for i = 1..NG
 ```
-We offer below a definition in Python:
+For Python which uses 0-based indexing, a possible definition is:
 ```python
-import numpy as np
 zGaussChebyshev = zCenter + zGap/2. * np.cos( (2.*np.arange(NG)+1)*np.pi / (2.*NG) )
 ```
 
