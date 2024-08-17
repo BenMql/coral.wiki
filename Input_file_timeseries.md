@@ -2,7 +2,7 @@
 Coral can output timeseries, by which we mean scalar values computed at each time-step based on any variable of the problem that is computed in physical space. For the time being, two types of timeseries are available: `Volume_average` and `Horizontal_avg`.
 
 `Volume_average` is shorthand notation (and perhaps a bit of a misnomer) for "horizontal average and vertical sum". Based on the field $f(x,y,z,t)$, it returns the function of time defined as:
-$$\frac{1}{L_xL_y}\int_0^{L_x}\mathrm{d}x\int_0^{L_y}\mathrm{d}y\int_0^{L_z} \mathrm{d}z f(x,y,z,t) $$
+$$ \frac{1}{L_xL_y}\int_0^{L_x}\mathrm{d}x\int_0^{L_y}\mathrm{d}y\int_0^{L_z} \mathrm{d}z f(x,y,z,t) $$
 In particular, note the absence of the normalizing factor $(1/L_z)$.
 
 `Horizontal_avg` is shorthand notation for "horizontal average". Based on the field $f(x,y,z,t)$, it returns the function of time defined as:
