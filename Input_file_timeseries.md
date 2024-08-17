@@ -8,7 +8,9 @@ $$\frac{1}{L_xL_y}\int_0^{L_x}\mathrm{d}x\int_0^{L_y}\mathrm{d}y\int_0^{L_z}\mat
 In particular, note the absence of the normalizing factor $(1/L_z)$.
 
 `Horizontal_avg` is shorthand notation for "horizontal average". Based on the field $f(x,y,z,t)$, it returns the function of time defined as:
+
 $$\frac{1}{L_xL_y}\int_0^{L_x}\mathrm{d}x\int_0^{L_y}\mathrm{d}y\mathrm{d}z f(x,y,h,t) $$
+
 The vertical position $h$ at which the horizontal average is computed is defined by adding the keyword `Position`, as we explain below. It is worth noting that this position is chosen among the [Chebyshev collocation grid](https://github.com/BenMql/coral/wiki/7_Chebyshev_grids) and labelled by an integer. We recall the reader that this grid is inverted: `1` is always the highest grid point (top of the computational domain); for the [Gauss-Chebyshev grid (the default option), taking dealiasing into account,](https://github.com/BenMql/coral/wiki/7_Chebyshev_grids) the bottom of the domain is `3 NZ / 2`. 
 
  
