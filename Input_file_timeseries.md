@@ -1,4 +1,9 @@
+## Overview
+Coral can output timeseries, by which we mean scalar values computed at each time-step based on any variable of the problem that is computed in physical space. For the time being, two types of timeseries are available: `Volume_average` and `Horizontal_avg`.
 
+`Volume_average` is shorthand notation (and perhaps a bit of a misnomer) for "horizontal average and vertical sum". Based on the field $f(x,y,z,t)$, it returns:
+$$ \frac{1}{L_xL_y}\int_0^{L_x}\mathrm{d}x\int_0^{L_y}\mathrm{d}y\int_0^H \mathrm{d}z f(x,y,z,t) = F(t) $$
+ 
 ## Example
 Below is an example for the `coral.timeseries` file. Add or delete as many lines as necessary, so that to request all the volume- or horizontally-averaged diagnostics that you may need. Keep the syntax: lines start with `>>kindOfInformation`, end with `<<`. Spaces surround `::` and `;;`. The keyword `Position=` is attached (no space). No empty line. The last line `>>EOF<<` marks the end of the file.
 
