@@ -1,6 +1,6 @@
 # Benchmark00: the Heat equation
 
-The accuracy of the Ascher-Ruuth-Spiteri IMEX Runge-Kutta schemes is investigated on a simple example with an analytic solution: the heat equation. When running the code, the RK scheme is selected by parameter 13 in `coral.parameters.in`. For this benchmark, all necessary files for preparing the initial condition, running the code, and analyzing the output are located in `$CORAL/etc/benchmarks/00_heat_equation`. 
+The accuracy of the Ascher-Ruuth-Spiteri IMEX Runge-Kutta schemes is investigated on a simple example with an analytic solution: the heat equation. When running the code, the RK scheme is selected by [parameter 13 in `coral.parameters.in`](./Input_file_parameters). For this benchmark, all necessary files for preparing the initial condition, running the code, and analyzing the output are located in `$CORAL/etc/benchmarks/00_heat_equation`. 
 
 We march in time similar, uncoupled diffusion equations for three scalar fields u, v, and w, subjected to different boundary conditions (all combinations of Dirichlet and Neuman). The initial condition are prepared using `generate_initial_condition.py`.
 
