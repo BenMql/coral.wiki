@@ -10,6 +10,7 @@
   + [Common issues](./6_Common_issues)
   + [Grids: inner vs endpoints](./7_Chebyshev_grids)
 + Benchmarks and examples
+  + [ARS Runge-Kutta schemes](./benchmark00_heat_equation)
   + [Rayleigh-Bénard](./benchmark01_rayleigh_benard)
   + [Rotating Rayleigh-Bénard](./benchmark02_RRBC_julien_JFM96)
   + [Rotating convective dynamo](./benchmark03_rotating_convective_MHD)
