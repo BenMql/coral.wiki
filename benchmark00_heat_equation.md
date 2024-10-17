@@ -6,5 +6,5 @@ We march in time similar, uncoupled diffusion equations for three scalar fields 
 
 We let the code run for a few timesteps, outputting vertical profiles every 10 steps. For each Runge-Kutta algorithm (`ARS-111`, `ARS-222`, and `ARS-443`) and a collection of time-step sizes $\delta t$, the L2 norm of the error is computed between two consecutive profiles. As expected, the error scales as $(\delta t)^2$ for `ARS-111`, $(\delta t)^3$ for `ARS-222` and $(\delta t)^4$ for `ARS-443`.
 
+![accuracy of Ascher-Ruuth-Spiteri RK schemes](http://www.normalesup.org/~benmiquel/pictures/benchmark_00/error_scaling.png)
 
- 
