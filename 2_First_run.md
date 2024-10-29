@@ -28,19 +28,19 @@ The script creates the directory for the run, together with suitable subdirector
 + [coral.timeseries](./Input_file_timeseries) contains a list of variables we want output as time series
 + [coral.usrOutput](./Input_file_usrOutput) contains a list of profiles, slices, and volumes of variables we want exported to the disk as the simulation marches forward.
 
-[Since this is our first run, now is a good time to test our `2decomp&fft` installation.](./Decomp2d_test)
+[If you are using the pencil version `coral_LP.exe`, this first run is a good opportunity to test your `2decomp&fft` installation.](./Decomp2d_test)
 
 Once all these files are properly set-up, we are ready to run.
 On a laptop/desktop machine, simply type the following command to run the codes on (e.g.) 6 cores.
 ```bash
-mpiexec -n 6 ./coral_LP.exe
+mpiexec -n 6 ./coral_SL.exe
 ```
 For reference, the memory requirements for the Rayleigh-Bénard equations using (64,64,48) modes are: 1.5GB when using 1 core; 1.7GB when using 6 cores; 2.2GB when using 20 cores. The slight drift in memory usage when using more cores comes from auxiliary buffers allocated by the `2decomp&fft` library for implementing transposes. 
 
 Don't forget to source `set_env_myMachine.sh` prior to execution for environment variables definitions, so that libraries can be found. Additionally, if you want the output written in a file `output.txt` in the background, as opposed to displayed on the screen, type:
 ```bash
 source ${CORAL_ROOT}/set_env_myMachine.sh
-mpiexec -n 6 ./coral_LP.exe > output.txt &
+mpiexec -n 6 ./coral_SL.exe > output.txt &
 ```
 
 On a supercomputer, first load the necessary modules with `module load`. The modules necessary for execution are identical to the requirements for compilation: an MPI implementation, the Intel MKL library, and the FFTW library (again, Vanilla, *not* Intel). 
