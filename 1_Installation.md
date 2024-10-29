@@ -28,7 +28,7 @@ Alternatively you may want to [download a tarball of a given version](./Some_hac
 * * *
 ## Defining compilation options and variables
 
-Use a brief shell scripts for defining environment variables, examples of which are located in `${CORAL_ROOT}/etc/set_env_examples/`. In particular, `set_env_template.sh` provides guidance for writing a script for your own machine. 
+Environment variables should be set by tweaking the templated example `${CORAL_ROOT}/etc/set_env_examples/set_env_template.sh` for your own machine. 
 
 ```bash
 cd ${CORAL_ROOT}
@@ -36,24 +36,47 @@ cp ./etc/set_env_examples/set_env_template.sh ./set_env_myMachine.sh
 vi set_env_myMachine.sh
 chmod +x set_env_myMachine.sh
 ```
-  
-Optionally, feel free to mail me clusters environment files, so that to build a database of examples for future users. 
+The user should only edit the first part of the script, where variables are defined. The end of the script contains checks to ensure correct definition of the variables, e.g.:
+```bash
+$ source ./set_env_marcellus.sh
+[..] Searching for Lapack sources in:
+[..] ~/software/intel/mkl/2024.1//include/lapack.f90
+[..] Searching for Lapack sources somewhere else:
+[..] ~/software/intel/mkl/2024.1//include/mkl_lapack.f90
+[OK] Lapack sources have been found.
+[..] Searching for FFTW sources and libs in
+[..] ~/software/fftw3/3.3.10/
+[OK] fftw3-mpi.f03 has been found!
+[OK] libfftw3.a has been found!
+[OK] libfftw3_mpi.a has been found!
+```
+The user will be warned if some files are missing. Below is one example where the fftw repository is erroneously set:
+```
+[..] Searching for FFTW sources and libs in
+[..] /home/ben/software/fft3/3.3.10/
+/!!\ fftw3-mpi.f03 has not been found in /home/ben/software/fft3/3.3.10//lib.
+/!!\ Compilation is likely to fail.
+/!!\ libfftw3.a has not been found in /home/ben/software/fft3/3.3.10//lib.
+/!!\ Compilation is likely to fail.
+/!!\ libfftw3_mpi.a has not been found in /home/ben/software/fft3/3.3.10//lib.
+```
+
 
 * * *
 ## Compilation
-After creating the environment variables script, source it and compile:
-```bash
-cd ${CORAL_ROOT}
-source ./set_env_myMachine.sh
-make clean pencils
-```
-This will create the executable `S{CORAL_ROOT}/build/coral_LP.exe`
-[Forgetting to source `set_env_myMachine.sh` before compilation or execution is a frequent source of errors](./Word_of_caution_env_script)
-
-Alternatively (or additionally), you may compile the version of the code that relies on a 1D domain decomposition:
+Compile after sourcing the script defining the environment variables:
 ```bash
 cd ${CORAL_ROOT}
 source ./set_env_myMachine.sh
 make clean slabs
 ```
-This will create the executable `S{CORAL_ROOT}/build/coral_SL.exe`
+This will create the executable `${CORAL_ROOT}/build/coral_SL.exe`
+[Compilation will crash in case of undefined env. variables.](./Word_of_caution_env_script)
+
+Alternatively (or additionally), you may compile the version of the code that uses a 2D domain decomposition:
+```bash
+cd ${CORAL_ROOT}
+source ./set_env_myMachine.sh
+make clean pencils2.0
+```
+This will create the executable `S{CORAL_ROOT}/build/coral_LP.exe`
