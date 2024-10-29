@@ -9,8 +9,8 @@ Before we compile (and run) Coral, we need:
 + the FFTW3 library. Installation is well documented on FFTW3's website. It may be as simple as: un-tar the archive, run the configure script, `make` and `make install`. Sequential or `MPI` routines are used depending on the version of coral that's being build: slabs or pencils.  [Be sure to use fftw3, and not Intel MKL's wrappers](./Word_of_caution_fftw)
 + the MKL library, obtained from Intel's website after a free registration. Installation is reasonably straightforward using the script they provide [e.g., there](https://software.intel.com/content/www/us/en/develop/tools/oneapi/base-toolkit/download.html)
 + on clusters, all the above is accessible via modules. 
-+ when building the pencils version of coral, an additional requirement is the patched `2decomp&fft` library. This is the only dependency which needs manual installation on clusters. Fortunately, the installation is relatively straighforward [and detailled there,](./Decomp2d_installation)
-+ the helpers routines---not necessary for compiling, nor running, yet useful for output processing and plotting---are written in `python3` (and often compatible with `python2`). Some require a recent `scipy` installation (>1.4.0)
++ optional: when building a `pencils` version of coral, an additional requirement is the `2decomp&fft` library, [preferably the modern version >2.0](https://github.com/2decomp-fft/2decomp-fft) (although using the [legacy version](./Decomp2d_installation) is possible).
++ optional: for post-processing, `python3` ideally with a recent `scipy >1.4.0` 
 
 * * *
 ## First installation
