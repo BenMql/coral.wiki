@@ -102,7 +102,7 @@ In sum, distinguishing fields in physical space (as building blocks for the nonl
 
 ### Vertical decomposition: barotropic and baroclinic components
 
-It is possible to compute the barotropic (vertically integrated) and the baroclinic (zero vertical mean) components of any variable, thereby defining new variables in their own right. Since [issue #35](../../issues/35) This is obtained by adding one the lines
+It is possible to compute the barotropic (vertically integrated) and the baroclinic (zero vertical mean) components of any variable, thereby defining new variables in their own right. Since [issue #35](../issues/35) This is obtained by adding one the lines
 ```
 >>vertical_decomposition     :: baroclinic <<
 >>vertical_decomposition     :: barotropic <<
