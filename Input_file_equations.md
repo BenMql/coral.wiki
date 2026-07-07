@@ -99,6 +99,16 @@ At this stage, this seems like an unnecessarily convoluted process. To understan
 ```
 In sum, distinguishing fields in physical space (as building blocks for the nonlinearity) and spectral coefficients allows for flexibility, e.g. it offers the possibility to define solenoidal vector fields (incompressible flows, magnetic fields, etc.) using potentials. 
 
+
+### Vertical decomposition: barotropic and baroclinic components
+
+It is possible to compute the barotropic (vertically integrated) and the baroclinic (zero vertical mean) components of any variable, thereby defining new variables in their own right. Since [issue #35](../../issues/35) This is obtained by adding one the lines
+```
+>>vertical_decomposition     :: baroclinic <<
+>>vertical_decomposition     :: barotropic <<
+```
+to the `linear_variable_full` definition.
+
 * * *
 ## Defining quadratic variables
 * * * 
