@@ -38,9 +38,9 @@ plt.show()
 
 ## Full vs dealiased data
 
-By default Coral exports volume on the full collocation grid. For clarity, we recall that if (Nx,Ny,Nz) modes are requested by the user in the `coral.parameters.in` file, alias-free quadratic terms are computed on a grid the size (3/2 Nx, 3/2 Ny, 3/2 Nz). Volumes are exported in the `./Volumes` subdirectory of a given run. Full-grid volumes can be recognized by their `_full.dat` suffix.
+By default Coral exports volume on the full collocation grid. For clarity, we recall that if $`(N_X,N_Y,N_Z)`$ modes are requested by the user in the `coral.parameters.in` file, alias-free quadratic terms are computed on a grid the size $`(\frac{3}{2} N_X, \frac{3}{2} N_Y, \frac{3}{2} N_Z)`$. Volumes are exported in the `./Volumes` subdirectory of a given run. Full-grid volumes can be recognized by their `_full.dat` suffix.
 
-Considering that the grid-size is larger than the actual number of modes (due to the dealiasing procedure), keeping these "full" files is wasteful. We could interpolate these volumes on a looser grid the size (Nx, Ny, Nz) without loosing information, saving a factor 27/8 in disk space. From your `${PROJECTS}` directory, all the "full" volumes of the `my_run` folder will be interpolated on a smaller grid with the command:
+Considering that the grid-size is larger than the actual number of modes (due to the dealiasing procedure), keeping these "full" files is wasteful. We could interpolate these volumes on a looser grid the size $`(N_X, N_Y, N_Z)`$ without loosing information, saving a factor 27/8 in disk space. From your `${PROJECTS}` directory, all the "full" volumes of the `my_run` folder will be interpolated on a smaller grid with the command:
 ```bash
 python dealiase_volumes.py ./my_run/
 ```
