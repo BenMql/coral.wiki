@@ -155,6 +155,8 @@ Boundary conditions are entered as integers:
 + `0` : no boundary condition for this variable
 + `10` : Dirichlet (vanishing) at z=+1
 + `11` : Dirichlet (vanishing) at z=-1
++ `12` : Neuman (vanishing z-derivative) at z=+1
++ `13` : Neuman (vanishing z-derivative) at z=-1
 + `20` : Dirichlet on both sides
 + `21` : Neuman (vanishing z-derivative) on both sides
 + `22` : Top (z=+1) Dirichlet, Bottom (z=-1) Neuman
